@@ -1,1 +1,1 @@
-![UW logo](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/blob/main/Media/Waterloo_Engineering_Logo_horiz_rgb.png)
+Copyright © 2012-2021 - University of Waterloo - [Advanced Robotics Lab](https://uwaterloo.ca/waterloo-mechanical-systems-control-lab/)
