@@ -1,11 +1,11 @@
-# Documentation:
+## About:
 Outline and overview of works contributed by all members and alumnis from the **University of Waterloo Advanced Robotics Lab** （aka [_Waterloo Mechanical Systems & Control Lab_](https://uwaterloo.ca/waterloo-mechanical-systems-control-lab/)).
 
 - Supervisor: [Professor Soo Jeon](https://uwaterloo.ca/mechanical-mechatronics-engineering/profile/soojeon)
 - People: https://uwaterloo.ca/waterloo-mechanical-systems-control-lab/our-people
 - Publication: https://uwaterloo.ca/waterloo-mechanical-systems-control-lab/publications
 
-## General:
+## Code of Conduct:
 - Coding Std. Ref.: https://google.github.io/styleguide/
 - Organization Management:
   - GitHub: Open-source + Issues and Projects Tracking + Documentation
