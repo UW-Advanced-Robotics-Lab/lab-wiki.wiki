@@ -13,4 +13,5 @@ Outline and overview of works contributed by all members and alumnis from the **
   - Discord: Internal Student/Alumni 
 
 ## Outline of Pages
-- TODO (ex: env setup and so on)
+- [Documentation](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/wiki/Documentation)
+- [List of Projects and Paper](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/wiki/List-of-Projects-and-Papers)
