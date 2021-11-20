@@ -9,7 +9,7 @@ Outline and overview of works contributed by all members and alumnis from the **
 - Coding Std. Ref.: https://google.github.io/styleguide/
 - Organization Management:
   - GitHub: Open-source + Issues and Projects Tracking + Documentation
-     - [**Intro. Git For Labs**](https://ourcodingclub.github.io/tutorials/git-for-labs/)
+     - [**[Intro. Git For Labs] (if it's first time to use Git.)**](https://ourcodingclub.github.io/tutorials/git-for-labs/)
   - Teams: Internal Meeting
   - Discord: Internal Student/Alumni 
 
