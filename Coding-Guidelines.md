@@ -113,8 +113,67 @@ class PyClass:
 - `FEATURE`: some sort of feature you would like to highlight
 - `BUG`: some sort of bug you would like to investigate or debug shortly, make sure there is no such tag before merging !
 
+### 2.3 General File Commenting:
+
+- ASCII ART Generator: https://patorjk.com/software/taag
+
 ## 3. Python
 
+### 3.1 Common Header Format 
 
+- Refer to [[3]](https://stackoverflow.com/questions/1523427/what-is-the-common-header-format-of-python-files)
+  1. First Line: `#!/usr/bin/env python` 
+  2. Docstring with file description with a brief summary of the file
+  3. Import python modules
+     1. built-in python
+     2. third-party
+     3. path modifications and own modules
+  4. authorship
+  5. Rest of the code
 
-- Comments!
+### 3.2 Docstring
+
+- Comments! But there are couple different styles [[4]](https://gist.github.com/nipunsadvilkar/fec9d2a40f9c83ea7fd97be59261c400) , and we prefer either epytext or reST.
+
+- Note: no need for docstring typing hint, if we are using typing-hint from typing after *Python3.6*
+
+- use 'Epytext' style [[5]](http://epydoc.sourceforge.net/epytext.html):
+
+  - ```python
+    def x_intercept(m, b):
+        """
+        Return the x intercept of the line M{y=m*x+b}.  The X{x intercept}
+        of a line is the point at which it crosses the x axis (M{y=0}).
+    
+        This function can be used in conjuction with L{z_transform} to
+        find an arbitrary function's zeros.
+    
+        @type  m: number
+        @param m: The slope of the line.
+        @type  b: number
+        @param b: The y intercept of the line.  The X{y intercept} of a
+                  line is the point at which it crosses the y axis (M{x=0}).
+        @rtype:   number
+        @return:  the x intercept of the line M{y=m*x+b}.
+        """
+        return -b/m
+    ```
+
+- Use 'reST' style:
+
+  - commonly default in JetBrains PyCharm
+
+  - ```python
+    def x_intercept(m, b):
+      """
+      This is a reST style.
+    
+      :param param1: this is a first param
+      :param param2: this is a second param
+      :returns: this is a description of what is returned
+      :raises keyError: raises an exception
+      """
+      return -b/m
+    ```
+
+  
