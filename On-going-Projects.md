@@ -6,3 +6,5 @@
 - Ours: [barrett-wam-arm](https://github.com/UW-Advanced-Robotics-Lab/barrett-wam-arm)
     - tf_publisher
     - trac_ik
+
+### [Jetson TX2 Version] (WIP........)
