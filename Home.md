@@ -8,7 +8,8 @@ Outline and overview of works contributed by all members and alumnis from the **
 
 ## Outline of Wiki Pages:
 - [Lab Wiki Page](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/wiki)
-- [Documentation](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/wiki/[doc] Platform)
+- [(doc) Platform](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/wiki/%5Bdoc%5D-Platform)
+- [(doc) ZED Camera Tips](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/wiki/%5Bdoc%5D-ZED-Camera-Tips)
 - [List of Projects and Paper](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/wiki/List-of-Projects-and-Papers)
 - [On Going Projects](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/wiki/On-going-Projects)
 
