@@ -13,7 +13,7 @@
 :warning: |  This procedure is irreversible, and please make sure you have used all resources possible. 
 :---: | :---
 
-:information_source: |  Use a masking tape to cover the front-panel to mark the drilling positions, and drill with an incremental diameter drill bits. The tape will minimize rough cut and reduce unwanted scratches.
+:information_source: |  Use a masking tape to cover the front-panel to mark the drilling positions, and drill with drill bits in an incremental diameter to the desired diameter. The tape will minimize rough cut and reduce unwanted scratches.
 :---: | :---
 
 1. Follow the tutorial from https://www.instructables.com/ZED-Disassembly/
