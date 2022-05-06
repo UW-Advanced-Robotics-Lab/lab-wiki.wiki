@@ -9,7 +9,8 @@
 2. install gripper controllers and missing packages needed:
 ```
 $ sudo apt-get install ros-noetic-gripper-action-controller
-ros-noetic-joint-trajectory-controller
+
+$ sudo apt-get install ros-noetic-joint-trajectory-controller
 
 $ sudo apt install protobuf-c-compiler 
 
