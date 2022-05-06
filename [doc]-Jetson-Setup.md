@@ -29,7 +29,7 @@ sudo apt install libopencv-dev=3.2.0+dfsg-4ubuntu0.1
 ```
 
 ### all ros dependencies:
-- `rosdep install --from-paths src --ignore-src --rosdistro=melodic -y`
+```rosdep install --from-paths src --ignore-src --rosdistro=melodic -y```
 
 ### python2.7 ros dep:
 ```
