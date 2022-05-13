@@ -4,6 +4,10 @@
 1. install ROS noetic: http://wiki.ros.org/noetic/Installation/Ubuntu
 2. create a catkin work space: http://wiki.ros.org/catkin/Tutorials/create_a_workspace
 
+## ROS Kinetic Setup (for Ubuntu 16.04)
+1. Follow steps in: https://copyfuture.com/blogs-details/202201090138336289
+2. In case the repo for Kinetic is still online, refer to https://blog.csdn.net/HelloJinYe/article/details/109104249. Install the 'desktop-full' version, if possible. Else, you can stay with just the 'desktop' version.
+
 ### Barrett WAM Arm (ArUco Demo)
 1. clone WAM arm scripts: https://github.com/UW-Advanced-Robotics-Lab/barrett-wam-arm
 2. install gripper controllers and missing packages needed:
