@@ -17,7 +17,7 @@ Outline and overview of works contributed by all members and alumnis from the **
 - [On Going Projects](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/wiki/On-going-Projects)
 
 ## Hardware System Architecture
-[UWARL_System-Integration-Architecture page 2.pdf](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/files/8701784/UWARL_System-Integration-Architecture.page.2.pdf)
+![system-arch](https://user-images.githubusercontent.com/15746225/168640577-158a7b11-472b-4bde-89d6-4b1c05a06aff.png)
 
 ## Demo Videos:
 - [April 2022 | Multi-floor Operation Using The Elevator](https://www.youtube.com/watch?v=rkKu2eE83Ss)
