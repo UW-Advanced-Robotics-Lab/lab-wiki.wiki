@@ -2,6 +2,7 @@
 ## General Linux Ubuntu Setup 
 > ⚠️ Noetic works, melodic works, up to you.
 1. install ROS noetic: http://wiki.ros.org/noetic/Installation/Ubuntu
+     a. In case this method does not work for Noetic, use https://varhowto.com/install-ros-noetic-ubuntu-20-04/
 2. create a catkin work space: http://wiki.ros.org/catkin/Tutorials/create_a_workspace
 
 ## ROS Kinetic Setup (for Ubuntu 16.04)
