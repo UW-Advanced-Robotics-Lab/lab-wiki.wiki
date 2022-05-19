@@ -24,6 +24,8 @@ Then, we proceed to ensure that the simulation itself is working correctly. Run 
 4. 'AMCL' package: 'sudo apt-get install ros-kinetic-amcl' (In addition to the map from above, you should now be seeing a point-cloud surrounding the robot)
 5. 'Teleop Twist Keyboard' package (for operating with the keyboard): 'sudo apt-get install ros-kinetic-teleop-twist-keyboard'
 6. 'Move-base' package: 'sudo apt-get install ros-kinetic-move-base'
+7. 'Global Planner' package: 'sudo apt-get install ros-kinetic-global-planner'
+8. 'Teb Local Planner' package: 'sudo apt-get install ros-kinetic-teb-local-planner'
 > ⚠️ DO NOT INSTALL ANYTHING UNNECESSARY. Since Kinetic is already depreciated, there are instances where installing unnecessary packages, while having installed correctly, will in fact break ROS.
 
 
