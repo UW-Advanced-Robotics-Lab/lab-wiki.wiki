@@ -9,6 +9,7 @@
 1. Follow the steps listed in https://varhowto.com/install-ros-noetic-ubuntu-20-04/ and replace 'noetic' with 'kinetic'. Afterwards, you can stick to the setup mentioned at ullet 1.5 and below (http://wiki.ros.org/kinetic/Installation/Ubuntu)
 a. When you are updating 'rosdep update', since you are installing an EOL version, remember to append the command '--include-eol-distros'; that way, you will have access to the EOL distro of 'Kinetic'
 2. In case the above method does not work, follow steps in: https://copyfuture.com/blogs-details/202201090138336289
+3. A good source to know why somethings you are doing in the installation process (in case you're new to Linux) (https://www.youtube.com/watch?v=FUy_mu5Fa8A)
 
 
 ### Barrett WAM Arm (ArUco Demo)
