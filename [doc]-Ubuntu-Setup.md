@@ -6,8 +6,10 @@
 2. create a catkin work space: http://wiki.ros.org/catkin/Tutorials/create_a_workspace
 
 ## ROS Kinetic Setup (for Ubuntu 16.04)
-1. Follow steps in: https://copyfuture.com/blogs-details/202201090138336289
-2. In case the repo for Kinetic is still online, refer to https://blog.csdn.net/HelloJinYe/article/details/109104249. Install the 'desktop-full' version, if possible. Else, you can stay with just the 'desktop' version.
+1. Follow the steps listed in https://varhowto.com/install-ros-noetic-ubuntu-20-04/ and replace 'noetic' with 'kinetic'. Afterwards, you can stick to the setup mentioned at ullet 1.5 and below (http://wiki.ros.org/kinetic/Installation/Ubuntu)
+a. When you are updating 'rosdep update', since you are installing an EOL version, remember to append the command '--include-eol-distros'; that way, you will have access to the EOL distro of 'Kinetic'
+2. In case the above method does not work, follow steps in: https://copyfuture.com/blogs-details/202201090138336289
+
 
 ### Barrett WAM Arm (ArUco Demo)
 1. clone WAM arm scripts: https://github.com/UW-Advanced-Robotics-Lab/barrett-wam-arm
