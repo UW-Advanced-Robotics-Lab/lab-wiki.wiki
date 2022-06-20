@@ -1,8 +1,4 @@
-## Barrett WAM:
-
-- Spec: [http://www.me.unm.edu/~starr/research/WAM_UsersGuide_AE-00.pdf](http://www.me.unm.edu/~starr/research/WAM_UsersGuide_AE-00.pdf)
-- Review Paper Ref: [https://www.researchgate.net/publication/328784157_Light_Weight_Robot_Arms-An_overview#pf3](https://www.researchgate.net/publication/328784157_Light_Weight_Robot_Arms-An_overview#pf3)
-
+## Barrett WAM Specs:
 ### 7DOF WAM:
 #### Motors (*1):
   | 1-4 | 5-6 | 7 | BHand | Units
@@ -30,7 +26,7 @@ Active at worst-case** position, 3kg payload | Internal | XXX | 85 W
 Active at worst-case** position with BH8-280, 2kg payload | Internal | XXX | 120 W
 Peak | External | 600 W | 800 W
 
-### Barrett Torque Sensor:
+### Barrett Torque Sensor (*2):
 | Property | Value |
 | --- | --- |
 | Total Mass | 136 g |
@@ -53,9 +49,8 @@ Peak | External | 600 W | 800 W
 | | Noise: 2 bits (without filtering) |
 | | Rate: 2.5 kHz max |
 | | Hysteresis: <5% |
-| Ref | https://web.barrett.com/files/Low-Profile_Force-Torque_Sensor_FT-02-2011.pdf |
 
-### Barrett Hand:
+### Barrett Hand (*3):
 | Property | Value |
 | --- | --- |
 | Kinematics | Total fingers: 3 |
@@ -85,8 +80,11 @@ Peak | External | 600 W | 800 W
 | | 10/20/300 W idle/typ/max |
 | | Single Cable to Hand 5mx5mm flexible cable |
 | | Dimensions: See Diagram (base is only 25mm tall) |
-| Ref: | https://support.barrett.com/wiki/Hand/280/KinematicsJointRangesConversionFactors |
 | Video: | [https://www.youtube.com/watch?v=aDvykgDyEg8](https://www.youtube.com/watch?v=aDvykgDyEg8) |
 
 ---
 *1. [ref: motor power](https://support.barrett.com/wiki/WAM/Specifications%3AMotorsMaterialsPower)
+*2. [ref: TS sensor](https://web.barrett.com/files/Low-Profile_Force-Torque_Sensor_FT-02-2011.pdf)
+*3. [ref: BHand Spec](https://support.barrett.com/wiki/Hand/280/KinematicsJointRangesConversionFactors)
+*4. Spec: [WAM_UsersGuide_AE-00.pdf](http://www.me.unm.edu/~starr/research/WAM_UsersGuide_AE-00.pdf)
+*5. Review Paper Ref: [328784157_Light_Weight_Robot_Arms-An_overview#pf3](https://www.researchgate.net/publication/328784157_Light_Weight_Robot_Arms-An_overview#pf3)
