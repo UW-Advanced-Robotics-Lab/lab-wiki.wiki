@@ -13,8 +13,6 @@ Resistance | 3.473 | 6.213 | 5.205 | 4.95 | Ohms
 Rotor Inertia | 9.293E-5 | 1.472E-5 | 1.349E-6 | 1.41E-7 | kg*m2
 Viscous Friction | 7.549E-5 | 8.899E-6 | 1.259E-6 | 0.674E-3 | Nm/rpm
 
-
-
 #### Power (*1):
 Status | Control | 4-DOF | 7-DOF
 -- | -- | -- | --
@@ -25,6 +23,18 @@ Active at worst-case** position, 3kg payload | External | XXX | 80 W
 Active at worst-case** position, 3kg payload | Internal | XXX | 85 W
 Active at worst-case** position with BH8-280, 2kg payload | Internal | XXX | 120 W
 Peak | External | 600 W | 800 W
+
+#### Drive Inertias (*6)
+Motor Drive Number | Total Drive Inertia at Rotor (kg-m2) |Drive Ratios | Total Reflected Inertia at Output (kg-m2) 
+-- | -- | -- | --
+M1 | 0.00011631 |42.00 |0.205190
+M2 | 0.00011831 |28.25 |0.094428 
+M3 | 0.00011831 |28.25 |0.094428 
+M4 | 0.00010686 |18.00 |0.034628 
+M5 | 0.00001685 |9.48  |0.001584 
+M6 | 0.00001745 |9.48  |0.001641 
+M7 | 0.00000142 |14.93 |0.000318
+
 
 ### Barrett Torque Sensor (*2):
 | Property | Value |
@@ -92,3 +102,5 @@ Peak | External | 600 W | 800 W
 *4. Spec: [WAM_UsersGuide_AE-00.pdf](http://www.me.unm.edu/~starr/research/WAM_UsersGuide_AE-00.pdf)
 
 *5. Review Paper Ref: [328784157_Light_Weight_Robot_Arms-An_overview#pf3](https://www.researchgate.net/publication/328784157_Light_Weight_Robot_Arms-An_overview#pf3)
+
+*6. [WAM Inertial Spec](https://web.barrett.com/support/WAM_Documentation/WAM_InertialSpecifications_AC-02.pdf)
