@@ -3,6 +3,33 @@
 - Spec: [http://www.me.unm.edu/~starr/research/WAM_UsersGuide_AE-00.pdf](http://www.me.unm.edu/~starr/research/WAM_UsersGuide_AE-00.pdf)
 - Review Paper Ref: [https://www.researchgate.net/publication/328784157_Light_Weight_Robot_Arms-An_overview#pf3](https://www.researchgate.net/publication/328784157_Light_Weight_Robot_Arms-An_overview#pf3)
 
+### 7DOF WAM:
+#### Motors (*1):
+  | 1-4 | 5-6 | 7 | BHand | Units
+-- | -- | -- | -- | -- | --
+Design Voltage | 48 | 48 | 48 | 19.8 | V
+Back EMF | 0.457 | 0.236 | 0.067 | 0.0177 | V/rad/sec
+No Load Speed | 100.218 | 192.309 | 569.022 | 1070 | rad/s
+Max Continuous Torque | 1.490 | 0.356 | 0.091 | 0.0367 | Nm
+Torque Constant | 0.457 | 0.236 | 0.067 | 0.0177 | Nm/A
+Inductance | 4.068 | 3.918 | 2.035 | 1.14 | mH
+Resistance | 3.473 | 6.213 | 5.205 | 4.95 | Ohms
+Rotor Inertia | 9.293E-5 | 1.472E-5 | 1.349E-6 | 1.41E-7 | kg*m2
+Viscous Friction | 7.549E-5 | 8.899E-6 | 1.259E-6 | 0.674E-3 | Nm/rpm
+
+
+
+#### Power (*1):
+Status | Control | 4-DOF | 7-DOF
+-- | -- | -- | --
+Powered on, no torques | External | 18 W | 27 W
+Active at home position | External | 30 W | 40 W
+Active at worst-case** position, 4kg payload | External | 65 W | XXX
+Active at worst-case** position, 3kg payload | External | XXX | 80 W
+Active at worst-case** position, 3kg payload | Internal | XXX | 85 W
+Active at worst-case** position with BH8-280, 2kg payload | Internal | XXX | 120 W
+Peak | External | 600 W | 800 W
+
 ### Barrett Torque Sensor:
 | Property | Value |
 | --- | --- |
@@ -60,3 +87,6 @@
 | | Dimensions: See Diagram (base is only 25mm tall) |
 | Ref: | https://support.barrett.com/wiki/Hand/280/KinematicsJointRangesConversionFactors |
 | Video: | [https://www.youtube.com/watch?v=aDvykgDyEg8](https://www.youtube.com/watch?v=aDvykgDyEg8) |
+
+---
+*1. [ref: motor power](https://support.barrett.com/wiki/WAM/Specifications%3AMotorsMaterialsPower)
