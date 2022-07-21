@@ -41,3 +41,8 @@ $ sudo apt-get install ros-noetic-joint-trajectory-controller
 $ sudo apt install protobuf-c-compiler 
 
 ```
+
+# Tips
+## Commonly used command:
+1. `$ uname -r`: Kernel version check 
+2. `$ arp -a` : Scan Local Network Devices and IPs
