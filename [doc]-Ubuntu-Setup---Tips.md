@@ -44,5 +44,6 @@ $ sudo apt install protobuf-c-compiler
 
 # Tips
 ## Commonly used command:
-1. `$ uname -r`: Kernel version check 
-2. `$ arp -a` : Scan Local Network Devices and IPs
+1. `$ uname -r`: OS check 
+2. `$ cat /prov/version_signature`: identify kernel
+3. `$ arp -a` : Scan Local Network Devices and IPs
