@@ -35,5 +35,5 @@ rosdep install --from-paths src/ --ignore-src --rosdistro hydro
 - (*) PeakCAN (RT): https://www.peak-system.com/fileadmin/media/linux/index.htm
 - barrett-ros-pkg (release-2.0.0): https://git.barrett.com/software/barrett-ros-pkg/-/tree/release-2.0.0
 - RT kernel patch: https://stackoverflow.com/questions/51669724/install-rt-linux-patch-for-ubuntu
-
+- download libbarrett 3.0.0, and manually install CAN and dependencies based on the bash scripts `$ cat install_dependencies.sh`
 
