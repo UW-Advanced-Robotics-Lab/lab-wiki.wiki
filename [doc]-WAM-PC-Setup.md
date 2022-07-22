@@ -37,3 +37,20 @@ rosdep install --from-paths src/ --ignore-src --rosdistro hydro
 - RT kernel patch: https://stackoverflow.com/questions/51669724/install-rt-linux-patch-for-ubuntu
 - download libbarrett 3.0.0, and manually install CAN and dependencies based on the bash scripts `$ cat install_dependencies.sh`
 
+## Config:
+### Zero Cal:
+with `/etc/barrett/*` default, and `/UWARL_drivers/barrett/*` customized to Waterloo steel
+```
+{22-07-22 18:01}uwarl-MXE210-18:~/UWARL_drivers uwarl% diff -r barrett/ /etc/barrett
+diff --color -r barrett/calibration_data/wam7w/zerocal.conf /etc/barrett/calibration_data/wam7w/zerocal.conf
+1,2c1
+< home = ( -0.0001095700572, -1.868457755, -0.003420908008, 3.087304199, 0.001106996437, 0.137188488, -0.006267436993 );
+< zeroangle = ( 4.667903538, 4.980835618, 4.649495768, 5.850602725, 2.110757564, 0.788466125, 4.420932631 );
+---
+> home = ( 0, -2, 0, 3.13, 0, 0, 0 );
+Only in barrett/calibration_data/wam7w: zerocal.conf.1
+Only in barrett/calibration_data/wam7w: zerocal.conf.2
+Only in barrett/calibration_data/wam7w: zerocal.conf.3
+Only in barrett/calibration_data/wam7w: zerocal.conf.4
+Only in barrett/calibration_data/wam7w: zerocal.conf.5
+```
