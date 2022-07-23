@@ -32,6 +32,7 @@ rosdep install --from-paths src/ --ignore-src --rosdistro hydro
 ### ADLINK Box | Ubuntu 18.04 Melodic | libbarrett 2.0.0
 - [EOL: May, 2023!!] ROS Melodic: https://wiki.ros.org/melodic/Installation/Ubuntu
 - libbarrett (non-RT): https://git.barrett.com/software/libbarrett/-/tree/dev-2.0.0
+      - manually change config after installation, or use modified UWARL version: https://github.com/UW-Advanced-Robotics-Lab/uwarl-libbarrett
 - (*) PeakCAN (RT + NETDEV_SUPPORT): https://www.peak-system.com/fileadmin/media/linux/index.htm
 - barrett-ros-pkg (release-2.0.0): https://git.barrett.com/software/barrett-ros-pkg/-/tree/release-2.0.0
 - RT kernel patch: https://stackoverflow.com/questions/51669724/install-rt-linux-patch-for-ubuntu
