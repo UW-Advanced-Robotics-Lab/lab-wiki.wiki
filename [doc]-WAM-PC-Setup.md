@@ -55,3 +55,6 @@ Only in barrett/calibration_data/wam7w: zerocal.conf.3
 Only in barrett/calibration_data/wam7w: zerocal.conf.4
 Only in barrett/calibration_data/wam7w: zerocal.conf.5
 ```
+> 📢 Now, available @ https://github.com/UW-Advanced-Robotics-Lab/uwarl-libbarrett 
+
+
