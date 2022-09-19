@@ -27,6 +27,8 @@ Then, we proceed to ensure that the simulation itself is working correctly. Run 
 6. 'Move-base' package: 'sudo apt-get install ros-kinetic-move-base'
 7. 'Global Planner' package: 'sudo apt-get install ros-kinetic-global-planner'
 8. 'Teb Local Planner' package: 'sudo apt-get install ros-kinetic-teb-local-planner'
+9. 'Robot Localization' package: 'sudo apt-get install ros-kinetic-robot-localization'
+10. 'Costmap Prohibition Layer' package: 'sudo apt-get install ros-kinetic-costmap-prohibition-layer'
 > ⚠️ DO NOT INSTALL ANYTHING UNNECESSARY. Since Kinetic is already depreciated, there are instances where installing unnecessary packages, while having installed correctly, will in fact break ROS.
 
 
