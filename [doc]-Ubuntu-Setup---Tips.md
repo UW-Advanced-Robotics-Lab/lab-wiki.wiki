@@ -29,6 +29,11 @@ Then, we proceed to ensure that the simulation itself is working correctly. Run 
 8. 'Teb Local Planner' package: 'sudo apt-get install ros-kinetic-teb-local-planner'
 9. 'Robot Localization' package: 'sudo apt-get install ros-kinetic-robot-localization'
 10. 'Costmap Prohibition Layer' package: 'sudo apt-get install ros-kinetic-costmap-prohibition-layer'
+11. 'Mavros Messages' package: 'sudo apt-get install ros-kinetic-mavros-msgs'
+12. 'GMapping' package: 'sudo apt-get install ros-kinetic-gmapping'
+13. 'Joint State Controller' package: 'sudo apt-get install ros-kinetic-joint-state-controller'
+14. 'Velocity Controller' package: 'sudo apt-get install ros-kinetic-velocity-controllers'
+
 > ⚠️ DO NOT INSTALL ANYTHING UNNECESSARY. Since Kinetic is already depreciated, there are instances where installing unnecessary packages, while having installed correctly, will in fact break ROS.
 
 
