@@ -10,5 +10,6 @@
 | Tool Name | Intro | Pro | Con|
 |:-:|:-:|:-:|:-:|
 | Docker | encapsulate OS environment | run the same OS on different OS platform | Huge |
+| pyenv | python version manager | - | - |
 | virtualenv | to encapsulate python dependencies | switching different python with different python packages with an ease | stuck with host OS |
-| Anaconda | to maintain python virtualenv | Easier to work with | only conda distribution |
+| Anaconda | to maintain python virtualenv + additional sci-lib | Easier to work with | large packages |
