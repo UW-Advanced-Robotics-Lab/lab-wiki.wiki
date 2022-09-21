@@ -1,8 +1,14 @@
 # Docker:
 - containerizing application with all dependencies without users to manually setup the environment
 - available in all OS
+- encapsulates the entire OS, so you can swap out the entire OS
+
 - DOC: https://docs.docker.com/engine/
 
-
-# Conda:
-- Anaconda/miniconda can be used to maintain python virtualenv
+# Python:
+## Environment container comparison:
+| Tool Name | Intro | Pro | Con|
+|:-:|:-:|:-:|:-:|
+| Docker | encapsulate OS environment | run the same OS on different OS platform | Huge |
+| virtualenv | to encapsulate python dependencies | switching different python with different python packages with an ease | stuck with host OS |
+| Anaconda | to maintain python virtualenv | Easier to work with | only conda distribution |
