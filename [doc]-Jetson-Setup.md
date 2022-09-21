@@ -1,4 +1,4 @@
-> ⚠️ Last updated: Jan 20, 2022
+> ⚠️ Last updated: Sept. 21, 2022
 
 # Recommended Tool-sets:
 ## oh-my-zsh
@@ -12,8 +12,16 @@
 ## Fan-Control
 - https://github.com/yqlbu/fan-control
 
+# Jetson Links:
+- [Wiki - Jetson ZOO](https://elinux.org/Jetson_Zoo): guide to everything that has to be installed manually, add-on packages on NVIDIA Jetson
 ----
-# JETSON - VISION - ARUCO:
+# JETSON AGX ORIN:
+- [Review page from Jetson Hacks](https://jetsonhacks.com/2022/04/04/nvidia-jetson-agx-orin-developer-kit/)
+> Jetson AGX Orin delivers a 3-6X performance gain over Jetson AGX Xavier.
+> 1.5-2X boost for the CPU, 4X GPU cores --> 3-10X Boost comparing to Xavier
+
+----
+# JETSON TX2 [VISION - ARUCO]:
 ## Ubuntu 18.04
 - To install Jetson Ubuntu, we need to use *SDK Manager* on a Desktop with **Ubuntu 18.04** (20.04 does not support SDK installation, SAD)
 
@@ -57,3 +65,5 @@ export ROS_IP=192.168.0.150
 
 ## ROS Melodic with Python3
 https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html
+
+
