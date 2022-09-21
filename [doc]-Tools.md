@@ -14,3 +14,5 @@
 | virtualenv | to encapsulate python dependencies | switching different python with different python packages with an ease | stuck with host OS |
 | Anaconda | to maintain python virtualenv + additional sci-lib | Easier to work with | large packages |
 | Vagrant | to provision a machine with an OS | Offer higher degree of isolation than Docker, and runs as isolated processes within the host OS | Heavier, larger and longer time to build |
+
+> :notebook: [Isolation Level]: pyenv < virtualenv <= Anaconda < Docker < Vagrant 
