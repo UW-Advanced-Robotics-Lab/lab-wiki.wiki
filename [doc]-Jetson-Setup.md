@@ -21,6 +21,7 @@
 > 1.5-2X boost for the CPU, 4X GPU cores --> 3-10X Boost comparing to Xavier
 - [Docs/Jetson/DeveloperGuide](https://docs.nvidia.com/jetson/archives/r34.1/DeveloperGuide/text/SO/JetsonAgxOrin.html)
     - Bootloader and NVMe
+    - [Jetson Linux Real-Time Kernel Package](https://docs.nvidia.com/jetson/archives/r34.1/DeveloperGuide/text/SD/Kernel/KernelCustomization.html#using-the-jetson-linux-real-time-kernel-package)
 
 ## NVMe SSD Installation & bootsetup
 1. Partition NVMe into swap / boot / filesystems
