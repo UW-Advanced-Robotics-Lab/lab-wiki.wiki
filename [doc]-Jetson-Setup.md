@@ -19,6 +19,12 @@
 - [Review page from Jetson Hacks](https://jetsonhacks.com/2022/04/04/nvidia-jetson-agx-orin-developer-kit/)
 > Jetson AGX Orin delivers a 3-6X performance gain over Jetson AGX Xavier.
 > 1.5-2X boost for the CPU, 4X GPU cores --> 3-10X Boost comparing to Xavier
+- [Docs/Jetson/DeveloperGuide](https://docs.nvidia.com/jetson/archives/r34.1/DeveloperGuide/text/SO/JetsonAgxOrin.html)
+    - Bootloader and NVMe
+
+## NVMe SSD Installation & bootsetup
+1. Partition NVMe into swap / boot / filesystems
+2. setup for direct booting: https://jetsonhacks.com/2020/05/29/jetson-xavier-nx-run-from-ssd/
 
 ----
 # JETSON TX2 [VISION - ARUCO]:
