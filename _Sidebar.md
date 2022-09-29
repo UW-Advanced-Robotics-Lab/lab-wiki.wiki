@@ -6,7 +6,7 @@
   * :label: **[   Documentation   ]:**
     * [:diamond_shape_with_a_dot_inside: *Coding Guidelines*](./Documentation%3ACoding-Guidelines)
     * [:diamond_shape_with_a_dot_inside: *Platform Specification*](./Documentation%3APlatform-Specification)
-    * [:diamond_shape_with_a_dot_inside: *WAM ARM Specifications*](./Documentation%3AWAM-ARM-Specifications)
+    * [:diamond_shape_with_a_dot_inside: *WAM ARM Specification*](./Documentation%3AWAM-ARM-Specification)
 
   * :label: **[   How To   ]:**
     * [:diamond_shape_with_a_dot_inside: *Jetson Setup*](./How-To%3AJetson-Setup)
@@ -15,6 +15,7 @@
     * [:diamond_shape_with_a_dot_inside: *ZED Camera Setup*](./How-To%3AZED-Camera-Setup)
 
   * :label: **[   Lab   ]:**
+    * [:diamond_shape_with_a_dot_inside: *Code of Conduct*](./Lab%3ACode-of-Conduct)
     * [:diamond_shape_with_a_dot_inside: *List of Projects and Papers*](./Lab%3AList-of-Projects-and-Papers)
     * [:diamond_shape_with_a_dot_inside: *On going Projects*](./Lab%3AOn-going-Projects)
 
