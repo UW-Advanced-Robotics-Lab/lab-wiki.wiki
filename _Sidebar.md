@@ -1,19 +1,24 @@
 ![UW logo vert](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/blob/main/Media/Waterloo_Engineering_Logo_vert_rgb.png)
 ---
+# Table of Content
   * [:diamond_shape_with_a_dot_inside: *Home*](./Home)
-:label:   * Documentation
+
+  * :label: **[   Documentation   ]:**
     * [:diamond_shape_with_a_dot_inside: *Coding Guidelines*](./Documentation%3ACoding-Guidelines)
     * [:diamond_shape_with_a_dot_inside: *Platform Specification*](./Documentation%3APlatform-Specification)
     * [:diamond_shape_with_a_dot_inside: *WAM ARM Specifications*](./Documentation%3AWAM-ARM-Specifications)
-:label:   * How To
+
+  * :label: **[   How To   ]:**
     * [:diamond_shape_with_a_dot_inside: *Jetson Setup*](./How-To%3AJetson-Setup)
     * [:diamond_shape_with_a_dot_inside: *Ubuntu Setup*](./How-To%3AUbuntu-Setup)
     * [:diamond_shape_with_a_dot_inside: *WAM PC Setup*](./How-To%3AWAM-PC-Setup)
     * [:diamond_shape_with_a_dot_inside: *ZED Camera Setup*](./How-To%3AZED-Camera-Setup)
-:label:   * Lab
+
+  * :label: **[   Lab   ]:**
     * [:diamond_shape_with_a_dot_inside: *List of Projects and Papers*](./Lab%3AList-of-Projects-and-Papers)
     * [:diamond_shape_with_a_dot_inside: *On going Projects*](./Lab%3AOn-going-Projects)
-:label:   * Tips
+
+  * :label: **[   Tips   ]:**
     * [:diamond_shape_with_a_dot_inside: *Better Research*](./Tips%3ABetter-Research)
     * [:diamond_shape_with_a_dot_inside: *Dev Tools*](./Tips%3ADev-Tools)
 
