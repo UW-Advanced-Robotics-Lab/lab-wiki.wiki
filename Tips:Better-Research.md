@@ -1,28 +1,56 @@
-## ZED Camera Documentation
+# Tips for Better Research
+## Writing a Paper:
+
+### Book:
+1. [Academic Writing for Engineering Publications -- A Guide for Non-native English Speakers](https://link.springer.com/book/10.1007/978-3-030-99364-1)
+
+### Data Visualization:
+#### Explore Viz Technique [#resources #visualization]:
+1.  https://datavizcatalogue.com:
+	- Search for technique based on functions, and detailed breakdown with descriptions and elements
+2. https://datavizproject.com:
+	- less functions
+	- but it provides a sense of input and detailed examples
+
+#### Stock Resources (Images):
+- as long as cited
+- Photos: https://unsplash.com
+
+### LaTex:
+
+#### Jack's Setup:
+- Local Editor ($-one-time): [Texifier](https://www.texifier.com/mac) 
+- Online Collaboration (free-student): [Overleaf](https://www.overleaf.com/project)
+- Reference Manager (free-local-plan): [Zotero](https://www.zotero.org) 
+    - Chrome Reference Plug-In (free): [Zotero-Chrome](https://chrome.google.com/webstore/detail/zotero-connector/ekhagklcjbdpajgpjgmbionohlpdbjgc?hl=en) ---> automatically download, OCR and stub bib reference to a paper / pdf 
+    - [Zotero-Better-Bibtex](https://retorque.re/zotero-better-bibtex/) ---> auto generate bibtex from a category to a local specified `.bib` file 
+
+#### Work-Flow:
+1. Create Overleaf Project for Online collaboration
+2. link Overleaf with GitHub, and create a private repository for the project report
+3. Git clone the project to local
+4. Create a category in Zotero
+5. Create auto-export to the `.bib` file with better-bibtex
+6. Commit your work to GitHub
+7. Pull latest `main` branch from GitHub onto Overleaf Online Project
 
 
-### How to fix ZED Camera USB 3.0 not recognized
-- It could be caused by the damage to the cable or loosen connector inside the camera, and need a replacement.
-- Checking if it is only detecting as USB 2:
-  - `lsusb -t` to see the USB devices, and make sure ZED is visible on USB 3.0 Channel with `: ZED, 5Gb/s`
-  - If there are only two `480Mb/s` for left and right web cameras, this indicates a potentially faulty USB cable.
-  - Try to wiggle around the cable at the ZED camera to find a sweet spot where it will be detected as USB 3.0
-  - If the sweet spot does not exist, meaning that you may have to proceed to replace the cable, if the camera is out of warranty.
+#### Template:
+1. IEEE Journal + Jack's Modification for Glossaries and Natbib: [link](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/tree/main/Latex_Template/IEEE_journal_draft_custom_jx)
 
-#### Replace the cable:
-:warning: |  This procedure is irreversible, and please make sure you have used all resources possible. 
-:---: | :---
 
-:information_source: |  Use a masking tape to cover the front-panel to mark the drilling positions, and drill with drill bits in an incremental diameter to the desired diameter. The tape will minimize rough cut and reduce unwanted scratches.
-:---: | :---
+## Research More Efficiently:
+### Greatest Tools:
+#### ML related:
+1. [NEURIPS ANTHOLOGY VISUALIZATION](https://neuripsav.vizhub.ai): Here, you got clustered ML papers on Neuralips
+2. [Distill](https://distill.pub): Public Articles on understanding algorithms and ML models with visual aids
 
-1. Follow the tutorial from https://www.instructables.com/ZED-Disassembly/
-2. Pull out the old cable carefully: 
+#### General:
+1. [ResearchRabbit](https://www.researchrabbit.ai/): You can find relevant paper with graphical representation
+2. [Paper with Code](https://paperswithcode.com/methods): You can find paper with code: github and public dataset ranking board + clustered papers and the original paper of particular hot topics
 
-    <img src="https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/blob/main/Media/zed/connector.png" width="200" >
-3. Modify a stock USB Micro B Cable to expose the connector only (into a low-profile) 
+### Topical:
+#### :label: Visions
+1. [Camera and Lenses and Artifacts with visual aids](https://ciechanow.ski/cameras-and-lenses/) #intro
 
-    <img src="https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/blob/main/Media/zed/new_connector.png" width="200" >
-4. Re-assemble the ZED camera: 
-
-    <img src="https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/blob/main/Media/zed/result.png" width="200" >
+---
