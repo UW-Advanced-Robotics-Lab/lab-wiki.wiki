@@ -1,7 +1,7 @@
 {
   "menu": {
-    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [:label: **{{{title}}}**]({{{link}}})\n",
-    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [:diamond_shape_with_a_dot_inside: *{{{title}}}*]({{{link}}})\n",
+    "category": ":label: {{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
     "category-1": "![UW logo vert](https://github.com/UW-Advanced-Robotics-Lab/lab-documentation/blob/main/Media/Waterloo_Engineering_Logo_vert_rgb.png)\n---\n{{{subitems}}}\n"
   },
   "rules": {
