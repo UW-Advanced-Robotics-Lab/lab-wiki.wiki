@@ -60,4 +60,4 @@ $ sudo apt install protobuf-c-compiler
 - xrdp with gnome: https://www.hiroom2.com/2018/04/29/ubuntu-1804-xrdp-gnome-en/
 
 ## Manually backup a directory of files:
-1. EX: backup home directory `sudo rsync -a --info=progress2 --exclude="lost+found" --exclude=".cache" /home/ /mnt/usbdrive/` [Ref](https://www.pragmaticlinux.com/2021/05/how-to-backup-your-home-directory-in-linux/)
+1. EX: backup home directory `sudo rsync -a --info=progress2 --exclude="lost+found" --exclude=".cache" /home/ /mnt/usbdrive/` [[cite:1]](https://www.pragmaticlinux.com/2021/05/how-to-backup-your-home-directory-in-linux/)
