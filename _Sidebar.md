@@ -12,6 +12,7 @@
     * [:diamond_shape_with_a_dot_inside: *Jetson Setup*](./How-To%3AJetson-Setup)
     * [:diamond_shape_with_a_dot_inside: *Ubuntu Setup*](./How-To%3AUbuntu-Setup)
     * [:diamond_shape_with_a_dot_inside: *WAM PC Setup*](./How-To%3AWAM-PC-Setup)
+    * [:diamond_shape_with_a_dot_inside: *Waterloo Steel V2 Upgrade*](./How-To%3AWaterloo-Steel-V2-Upgrade)
     * [:diamond_shape_with_a_dot_inside: *ZED Camera Setup*](./How-To%3AZED-Camera-Setup)
 
   * :label: **[   Lab   ]:**

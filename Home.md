@@ -9,5 +9,10 @@ Outline and overview of works contributed by all members and alumnis from the **
 ## Hardware System Architecture
 ![system-arch](https://user-images.githubusercontent.com/15746225/168640577-158a7b11-472b-4bde-89d6-4b1c05a06aff.png)
 
+### Waterloo Steel V2 (Unification) WIP 🚧
+
+![V2 Plan](resources/Waterloo_steel_arch_v2.jpg)
+
 ## Demo Videos:
+
 - [April 2022 | Multi-floor Operation Using The Elevator](https://www.youtube.com/watch?v=rkKu2eE83Ss)

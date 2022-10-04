@@ -61,3 +61,13 @@ $ sudo apt install protobuf-c-compiler
 
 ## Manually backup a directory of files:
 1. EX: backup home directory `sudo rsync -a --info=progress2 --exclude="lost+found" --exclude=".cache" /home/ /mnt/usbdrive/` [[cite:1]](https://www.pragmaticlinux.com/2021/05/how-to-backup-your-home-directory-in-linux/)
+
+
+
+## SSH
+
+### SSH Keys & Github
+
+1. generate key `ssh-keygen -t ed25519 -C "your_email@example.com"`
+2. copy the public key  `cat ~/.ssh/id_ed25519.pub`
+3. paste to github SSH keys under personal account profile

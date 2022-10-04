@@ -1,7 +1,7 @@
 
 # WAM PC Setup:
 
-## Install Libbarrett hardware (external PC) direct support through PEAK USB CAN
+## Install Libbarrett hardware (external PC) direct support through PEAK USB CAN (PCAN)
 - install ros pkg barrett from manufacture: https://support.barrett.com/wiki/WAM/InstallBarrettRosPkg
 	- install under catkin_ws/src
 - install libbarrett : https://support.barrett.com/wiki/Libbarrett/Installation
@@ -56,5 +56,4 @@ Only in barrett/calibration_data/wam7w: zerocal.conf.4
 Only in barrett/calibration_data/wam7w: zerocal.conf.5
 ```
 > 📢 Now, available @ https://github.com/UW-Advanced-Robotics-Lab/uwarl-libbarrett 
-
 

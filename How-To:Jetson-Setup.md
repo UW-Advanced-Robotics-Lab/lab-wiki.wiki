@@ -14,18 +14,24 @@
 
 # Jetson Links:
 - [Wiki - Jetson ZOO](https://elinux.org/Jetson_Zoo): guide to everything that has to be installed manually, add-on packages on NVIDIA Jetson
+
+
+
 ----
-# JETSON AGX ORIN:
+# JETSON AGX ORIN [uwarl-orin]:
 - [Review page from Jetson Hacks](https://jetsonhacks.com/2022/04/04/nvidia-jetson-agx-orin-developer-kit/)
 > Jetson AGX Orin delivers a 3-6X performance gain over Jetson AGX Xavier.
 > 1.5-2X boost for the CPU, 4X GPU cores --> 3-10X Boost comparing to Xavier
 - [Docs/Jetson/DeveloperGuide](https://docs.nvidia.com/jetson/archives/r34.1/DeveloperGuide/text/SO/JetsonAgxOrin.html)
     - Bootloader and NVMe
     - [Jetson Linux Real-Time Kernel Package](https://docs.nvidia.com/jetson/archives/r34.1/DeveloperGuide/text/SD/Kernel/KernelCustomization.html#using-the-jetson-linux-real-time-kernel-package)
+- **Ubuntu 20.04** , **12 core**, **32MB DDR5 Memory**
 
 ## NVMe SSD Installation & bootsetup
 1. Partition NVMe into swap / boot / filesystems
 2. setup for direct booting: https://jetsonhacks.com/2020/05/29/jetson-xavier-nx-run-from-ssd/
+
+
 
 ----
 # JETSON TX2 [VISION - ARUCO]:
@@ -71,6 +77,5 @@ export ROS_IP=192.168.0.150
 ```
 
 ## ROS Melodic with Python3
-https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html
-
+- https://www.miguelalonsojr.com/blog/robotics/ros/python3/2019/08/20/ros-melodic-python-3-build.html
 

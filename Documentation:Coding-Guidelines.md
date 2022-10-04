@@ -53,6 +53,10 @@
     - `FIX` : fixes 
     - `FEATURE` : a particular new feature 
 
+### 1.3 Readme Markdown
+
+- Advanced formatting: https://gist.github.com/apaskulin/1ad686e42c7165cb9c22f9fe1e389558
+
 
 
 ## 2. Documentation
