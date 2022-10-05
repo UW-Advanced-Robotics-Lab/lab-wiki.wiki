@@ -11,7 +11,7 @@ Outline and overview of works contributed by all members and alumnis from the **
 
 ### Waterloo Steel V2 (Unification) WIP 🚧
 
-![V2 Plan](resources/Waterloo_steel_arch_v2.jpg)
+![V2 Plan](resources/Waterloo-steel-V3.jpg)
 
 ## Demo Videos:
 
