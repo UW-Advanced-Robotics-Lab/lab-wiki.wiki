@@ -28,7 +28,17 @@ sudo apt-get install ros-hydro-sensor-msgs
 rosdep install --from-paths src/ --ignore-src --rosdistro hydro
 ```
 
+## Make a image copy of the entire CF card:
+
+[Click here to check the original reference](https://askubuntu.com/questions/227924/sd-card-cloning-using-the-dd-command)
+
+1. check disks `$ sudo fdisk -l`
+2. unmount the SD card `$ sudo umount /dev/sdb`
+3. Create an image `$ sudo dd if=/dev/sdb of=/media/uwarl-orin/VIP_FILE_BAK/WAM_SYSTEM_IMG_BACKUP/wam-internal-back-2022-oct-04.img bs=1M status=progress`
+4. Write to disk from an image (MUCH SLOWER): `sudo dd if=/media/uwarl-orin/VIP_FILE_BAK/WAM_SYSTEM_IMG_BACKUP/wam-internal-back-2022-oct-04.img of=/dev/sdb bs=1M status=progress`
+
 ## WAM External PC
+
 ### ADLINK Box | Ubuntu 18.04 Melodic | libbarrett 2.0.0
 - [EOL: May, 2023!!] ROS Melodic: https://wiki.ros.org/melodic/Installation/Ubuntu
 - libbarrett (non-RT): https://git.barrett.com/software/libbarrett/-/tree/dev-2.0.0
