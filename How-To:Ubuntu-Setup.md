@@ -1,4 +1,7 @@
 # Ubuntu Setup
+
+[TOC]
+
 ## General Linux Ubuntu Setup 
 > ⚠️ Noetic works, melodic works, up to you.
 1. install ROS noetic: http://wiki.ros.org/noetic/Installation/Ubuntu
@@ -50,19 +53,60 @@ $ sudo apt install protobuf-c-compiler
 
 ```
 
+
+
+# Other Common Packages:
+
+## PeakCAN (RT + NETDEV_SUPPORT): [Linux User Manual](https://www.peak-system.com/fileadmin/media/linux/files/PCAN-Driver-Linux_UserMan_eng.pdf)
+
+1. Download driver: `$ wget https://www.peak-system.com/fileadmin/media/linux/files/peak-linux-driver-8.15.2.tar.gz`
+
+2. Untar: `$ tar -xzf peak-linux-driver-8.15.2.tar.gz` 
+
+3. Build non-RT binaries: `$ cd peak-linux-driver-8.15.2  && make clean && make`
+
+   > ⚠️ for RT, please specify kernel patching methods (RTAI/Xenomai/RTAI) [Refer Instruction](https://www.peak-system.com/fileadmin/media/linux/files/PCAN-Driver-Linux_UserMan_eng.pdf)
+
+4. Install: `$ sudo make install`
+
+5. Configure PC CAN interfaces `$ cat /etc/modprobe.d/pcan.conf`:
+
+   ```
+   #### Below is the configuration found from summit-PC: ###
+   # pcan - automatic made entry, begin --------
+   # if required add options and remove comment 
+   # options pcan type=isa,sp
+   install pcan modprobe --ignore-install pcan
+   # pcan - automatic made entry, end ----------
+   ```
+
+6. driver loading; `$ sudo modprobe pcan`
+
+7. check if loaded: `$ dmesg | grep pcan`
+
+   - > 🟠 If dmseg failed: operation note permitted
+
+     - unlock restriction from non-root `$ sudo sysctl kernel.dmesg_restrict=0`
+
+
+
 # Tips
+
 ## Commonly used command:
 1. `$ uname -r`: OS check 
 2. `$ cat /prov/version_signature`: identify kernel
 3. `$ arp -a` : Scan Local Network Devices and IPs
+4. `$ tree -L 1`: list hierarchy of directory in depth=1
 
 ## Remote Desktop Setup (WLAN):
-- xrdp with gnome: https://www.hiroom2.com/2018/04/29/ubuntu-1804-xrdp-gnome-en/
+- 🔥 xrdp with gnome: https://www.hiroom2.com/2018/04/29/ubuntu-1804-xrdp-gnome-en/
+- Xfce4 (default): `sudo apt install xfce4`
+- switch xfce4:
+  - `sudo update-alternatives --config x-session-manager `
+
 
 ## Manually backup a directory of files:
 1. EX: backup home directory `sudo rsync -a --info=progress2 --exclude="lost+found" --exclude=".cache" /home/ /mnt/usbdrive/` [[cite:1]](https://www.pragmaticlinux.com/2021/05/how-to-backup-your-home-directory-in-linux/)
-
-
 
 ## SSH
 
@@ -71,3 +115,6 @@ $ sudo apt install protobuf-c-compiler
 1. generate key `ssh-keygen -t ed25519 -C "your_email@example.com"`
 2. copy the public key  `cat ~/.ssh/id_ed25519.pub`
 3. paste to github SSH keys under personal account profile
+
+
+

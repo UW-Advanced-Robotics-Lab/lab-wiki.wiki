@@ -1,4 +1,4 @@
-# Waterloo Steel V2 Upgrade
+# Waterloo Steel V2 Upgrade [Archived]
 
 ## ROS
 
@@ -16,9 +16,9 @@
 2. Joy:  `sudo apt-get install ros-noetic-joy`
 3. controller_manager
 4. joint_limits_interface
-5. Lib manual hack (though its built for amd64) 
-   - `sudo cp librobotnik_base_hw.so /usr/lib`
-   - `sudo cp -r robotnik_base_hw_lib /usr/include`
+5. ~~Lib manual hack (though its built for amd64)~~
+   - ~~`sudo cp librobotnik_base_hw.so /usr/lib`~~
+   - ~~`sudo cp -r robotnik_base_hw_lib /usr/include`~~
 
 ## Manual Migration Backup
 
