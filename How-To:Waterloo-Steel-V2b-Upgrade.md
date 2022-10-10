@@ -93,15 +93,59 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 - https://github.com/RobotnikAutomation/robotnik_pad
 
   - ds4drv automatic install: `sudo ./ds4drv-install.sh`
-  - This step also modifies the `udev`  file: `cat /etc/udev/rules.d/55-ds4drv.rules`
+  - This step also modifies the `udev`  file: `cat /etc/udev/rules.d/50-ds4drv.rules`
+
+    - Since PS4 Hidraw mode creates two jsX devices.
+      - one by DS4DRV
+      - one by OS upon pairing (only buttons, no acc)
+    - There could be a race condition between the name of the devices, hence, we need a rules at the udev level, and prioritize js0 as the OS version, and then, js1 will be registered for ds4drv.
   - Check service: `$ systemctl status ds4drv.service`
   - Configuration setting: `ds4drv.conf`
   - >  :rotating_light: Please install `pip install six==1.13` or above, so ps4drv does not fail 
   - >  :tipping_hand_man: If not working, try `sudo` , sigh
-  
+
   - > :tipping_hand_man: if systemctl cannot find package for ds4drv, make sure installed using `sudo python3.6 -m pip install -U ds4drv` instead of pip tool to be clear
     >
     > :tipping_hand_man: if does not work, try clearpath branch: https://github.com/clearpathrobotics/ds4drv
+
+- Bluetooth dongle (plugable usb bluetooth 4.0 @ usb 2.0 port):
+
+  - check bluetooth socket layer init status
+
+    ```bash
+    $ dmesg | egrep -i 'blue|firm' | cut -c 16-
+    ```
+
+  - Check:
+
+    ```bash
+    $ rfkill list
+    $ hcitool dev
+    ```
+
+  - Connect:
+
+    ```bash
+    $ sudo bluetoothctl
+    
+    #----- Command:
+    [bluetooth]# scan on
+    [bluetooth]# trust MAC
+    [bluetooth]# agent on
+    [bluetooth]# pair MAC
+    ```
+
+  - Check if jsX live is connected:
+
+    ```
+    ls /dev/input
+    ```
+
+  - Check udev name for js0 as "Sony Entertainment ***":
+
+    ```
+    udevadm info -a /dev/input/js0
+    ```
 
 
 
