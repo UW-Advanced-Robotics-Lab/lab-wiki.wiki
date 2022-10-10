@@ -59,6 +59,8 @@ $ sudo apt install protobuf-c-compiler
 
 ## PeakCAN (RT + NETDEV_SUPPORT): [Linux User Manual](https://www.peak-system.com/fileadmin/media/linux/files/PCAN-Driver-Linux_UserMan_eng.pdf)
 
+> :question: TODO: is it necessary for netdev??? cuz summit does not like it seems
+
 1. Download driver: `$ wget https://www.peak-system.com/fileadmin/media/linux/files/peak-linux-driver-8.15.2.tar.gz`
 
 2. Untar: `$ tar -xzf peak-linux-driver-8.15.2.tar.gz` 

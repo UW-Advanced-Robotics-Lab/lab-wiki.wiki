@@ -4,6 +4,24 @@
 
 > :warning: As mentioned in the issue, we will be unifying the platform and upgrade to Ubuntu 18.04 + Melodic for hosting RT for WAM and SUMMIT synchronization. Jetson ORIN will be processing visions mostly
 
+## Spec Comparison
+
+```
+$ cat /proc/cpuinfo  | grep 'name'| uniq
+$ grep MemTotal /proc/meminfo
+```
+
+
+
+|      | Summit PC                                        | ADLink                                             | Orin    |      |
+| ---- | ------------------------------------------------ | -------------------------------------------------- | ------- | ---- |
+| CPU  | Intel(R) Core(TM) i7-4790S CPU @ 3.20GHz         | Intel(R) Atom(TM) Processor E3950 @ 1.60GHz        |         |      |
+| Mem  | MemTotal:        8079796 kB                      | 7985864 kB                                         |         |      |
+|      | Linux version 4.4.0-64-generic (buildd@lgw01-56) | Linux version 5.4.192-rt74 (uwarl@uwarl-MXE210-18) |         |      |
+|      | 8 Processor \| 4 cores                           | 4 processor \| 4 cores                             |         |      |
+|      | 60W ?                                            | 25W-35.2W full load (recommend 40w supply)         | 15~60W  |      |
+| V    |                                                  | 6-36V                                              | *9-20v* |      |
+
 
 
 ## ADLINK - MXE211
@@ -34,6 +52,23 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 1. Install PeakCAN if have not
 
+   1. no netdev 
+
+   2. check `cat /proc/pcan`
+
+      ```bash
+      summit@summit-171102A:~$ cat /proc/pcan
+      
+      *------------- PEAK-System CAN interfaces (www.peak-system.com) -------------
+      *------------- Release_20180720_n (8.6.0) May 25 2021 11:16:42 --------------
+      *------------- [mod] [isa] [pci] [pec] [dng] [par] [usb] [pcc] --------------
+      *--------------------- 1 interfaces @ major 243 found -----------------------
+      *n -type- -ndev- --base-- irq --btr- --read-- --write- --irqs-- -errors- status
+      32    usb   -NA- ffffffff 000 0x001c 00000000 00000000 00000000 00000000 0x0000
+      ```
+
+      
+
 2. setup `60-can.rules` for robotnik summit CAN controller 
 
    1. `vim /etc/udev/rules.d`
@@ -61,6 +96,12 @@ Version: ROS Melodic + Ubuntu 18.04 rt
   - This step also modifies the `udev`  file: `cat /etc/udev/rules.d/55-ds4drv.rules`
   - Check service: `$ systemctl status ds4drv.service`
   - Configuration setting: `ds4drv.conf`
+  - >  :rotating_light: Please install `pip install six==1.13` or above, so ps4drv does not fail 
+  - >  :tipping_hand_man: If not working, try `sudo` , sigh
+  
+  - > :tipping_hand_man: if systemctl cannot find package for ds4drv, make sure installed using `sudo python3.6 -m pip install -U ds4drv` instead of pip tool to be clear
+    >
+    > :tipping_hand_man: if does not work, try clearpath branch: https://github.com/clearpathrobotics/ds4drv
 
 
 
@@ -69,6 +110,10 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 - PX4: https://docs.px4.io/main/en/dev_setup/building_px4.html
 
 - ROS Guide: http://wiki.ros.org/RobotnikAutomation/Tutorials/Use%20Pixhawk%20in%20AGV
+
+  - ```bash
+    $ sudo apt-get install ros-melodic-mavros ros-melodic-mavros-extras
+    ```
 
 - Steps:
 
@@ -316,9 +361,28 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 4. Build base_hw dpkg:
 
    1. `sudo dpkg -i uwarl-robotnik_base_hw/lib/ros-melodic-robotnik-base-hw-lib_****_amd64.deb`
-   2. :warning: In Melodic, you will see errror on dependency `melodic-msgs`, which is not available in melodic server, and required a local build, which will be done later with catkin build, just ignore this error
+   2. >  :warning: In Melodic, you will see errror on dependency `melodic-msgs`, which is not available in melodic server, and required a local build, which will be done later with catkin build, just ignore this error
+   3. > :notebook: we can actually build one :D
+      >
+      > ```bash
+      > $ cd uwarl-robotnik_msgs
+      > $ catkin build --this
+      > $ bloom-generate rosdebian --os-name ubuntu --ros-distro melodic
+      > $ fakeroot debian/rules binary
+      > ```
+      >
+      > - now `dpkg`
 
-5. 
+5. Install all dependencies;
+
+   ```bash
+   # ROS Noetic
+   $ sudo apt-get install python3-rosdep
+   # ROS Melodic and earlier
+   $ sudo apt-get install python-rosdep
+   
+   $ rosdep install --from-paths src --ignore-src -r -y
+   ```
 
 6. 🚧 ==TO-DO: concatenate entire packages into a new repo with every repos as submodules==
 
@@ -357,6 +421,12 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 -  `multimap_server_msgs-master` ?? not tracked, local compiled for remote ROS https://github.com/RobotnikAutomation/multimap_server_msgs
 
 
+
+### Commands:
+
+1. `$ systemctl status/start/stop/restart {service-name}.service`: 
+   1. `ds4drv` : PS 4 controller
+2. `$ journalctl -u service-name.service -b`: check current boot log message for systemctl
 
 ## Jetson ORIN
 
