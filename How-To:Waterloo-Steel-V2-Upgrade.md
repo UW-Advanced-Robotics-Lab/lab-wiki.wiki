@@ -31,7 +31,7 @@
 
 ## Third Party Packages
 
-### PeakCAN (RT + NETDEV_SUPPORT): [Linux User Manual](https://www.peak-system.com/fileadmin/media/linux/files/PCAN-Driver-Linux_UserMan_eng.pdf)
+### PeakCAN (RT + NO_ETDEV_SUPPORT): [Linux User Manual](https://www.peak-system.com/fileadmin/media/linux/files/PCAN-Driver-Linux_UserMan_eng.pdf)
 
 > :question: TODO: is netdev required for WAM?
 

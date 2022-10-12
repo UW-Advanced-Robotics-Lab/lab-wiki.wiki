@@ -13,14 +13,14 @@ $ grep MemTotal /proc/meminfo
 
 
 
-|      | Summit PC                                        | ADLink                                             | Orin    |      |
-| ---- | ------------------------------------------------ | -------------------------------------------------- | ------- | ---- |
-| CPU  | Intel(R) Core(TM) i7-4790S CPU @ 3.20GHz         | Intel(R) Atom(TM) Processor E3950 @ 1.60GHz        |         |      |
-| Mem  | MemTotal:        8079796 kB                      | 7985864 kB                                         |         |      |
-|      | Linux version 4.4.0-64-generic (buildd@lgw01-56) | Linux version 5.4.192-rt74 (uwarl@uwarl-MXE210-18) |         |      |
-|      | 8 Processor \| 4 cores                           | 4 processor \| 4 cores                             |         |      |
-|      | 60W ?                                            | 25W-35.2W full load (recommend 40w supply)         | 15~60W  |      |
-| V    |                                                  | 6-36V                                              | *9-20v* |      |
+|      | WAM PC                                    | Summit PC                                          | ADLink                                             | Orin    |
+| ---- | ----------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | ------- |
+| CPU  | Geode(TM) Integrated Processor by AMD PCS | Intel(R) Core(TM) i7-4790S CPU @ 3.20GHz           | Intel(R) Atom(TM) Processor E3950 @ 1.60GHz        |         |
+| Mem  | 993676 kB (1 GB)                          | 8079796 kB (8 GB)                                  | 7985864 kB (8 GB)                                  |         |
+|      | 2.6.38.2-ipipe                            | Linux version 4.4.0-64-generic (buildd@lgw01-56)ls | Linux version 5.4.192-rt74 (uwarl@uwarl-MXE210-18) |         |
+|      | 1 core                                    | 8 Processor \| 4 cores                             | 4 processor \| 4 cores                             |         |
+|      |                                           | 60W ?                                              | 25W-35.2W full load (recommend 40w supply)         | 15~60W  |
+| V    |                                           |                                                    | 6-36V                                              | *9-20v* |
 
 
 
@@ -54,6 +54,12 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
    1. no netdev 
 
+      1. > :warning: with netdev, it wont work for summit controller `make `
+         >
+         > but , WAM requires netdev `make -C driver NET=NETDEV_SUPPORT`
+
+      2. `$ sudo make install`
+
    2. check `cat /proc/pcan`
 
       ```bash
@@ -67,12 +73,16 @@ Version: ROS Melodic + Ubuntu 18.04 rt
       32    usb   -NA- ffffffff 000 0x001c 00000000 00000000 00000000 00000000 0x0000
       ```
 
-      
-
 2. setup `60-can.rules` for robotnik summit CAN controller 
 
-   1. `vim /etc/udev/rules.d`
+   1. `vim /etc/udev/rules.d/...`
+
    2. add a line `KERNEL=="pcanusb*", SYMLINK+="pcan_base", MODE="0666"`
+
+   3. ```bash
+      KERNEL=="pcanusb*", SYMLINK+="pcan_base", MODE="0666"
+      RUN+="/bin/reset_can_non_xenomai.sh"
+      ```
 
 3. Reload udev rules or reboot to take effect:
 
@@ -86,6 +96,37 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 4. Connect Peak USB-CAN dongle, and test with `lsmod | grep pcan`  and `ls /dev/pcanusb*`
 
+#### misc commands:
+
+- ```
+  # list can usb
+  $ tree /dev/pcan-pcie_fd 
+  
+  # proc interface
+  $ cat /proc/pcan
+  
+  # list of all the CAN interfaces
+  $ tree -a /sys/class/pcan
+  
+  # check pcan driver variant:
+  $ modinfo pcan.ko | grep -e ^description:
+  
+  $ modinfo pcan | grep -e "^depends:"
+  
+  $ dmesg | grep pcan
+  
+  
+  ---
+  udevadm info -a -p $(udevadm info -q path -n pcanusb33)
+  ```
+  
+- socket interface: https://www.pragmaticlinux.com/2021/07/automatically-bring-up-a-socketcan-interface-on-boot/
+
+- udev rules : http://www.reactivated.net/writing_udev_rules.html
+
+  
+
+- PCAN: https://www.peak-system.com/fileadmin/media/linux/implementation-details.html
 
 
 #### PAD Configuration PS Controller (Sony)
@@ -119,12 +160,13 @@ Version: ROS Melodic + Ubuntu 18.04 rt
   - Check:
 
     ```bash
+    $ sudo systemctl status bluetooth.service # <-- make sure it is working
     $ rfkill list
     $ hcitool dev
     ```
-
+  
   - Connect:
-
+  
     ```bash
     $ sudo bluetoothctl
     
@@ -134,15 +176,15 @@ Version: ROS Melodic + Ubuntu 18.04 rt
     [bluetooth]# agent on
     [bluetooth]# pair MAC
     ```
-
+  
   - Check if jsX live is connected:
-
+  
     ```
     ls /dev/input
     ```
-
+  
   - Check udev name for js0 as "Sony Entertainment ***":
-
+  
     ```
     udevadm info -a /dev/input/js0
     ```
@@ -474,7 +516,50 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 ## Jetson ORIN
 
+### install libbarrett
 
+1. Install dependencies `$ ./scripts/install_dependencies.sh`
+
+   1. This will fail at builing the `libconfig-1.4.5`, due to outdated aux-build kernel guesses (the outdated one is 2006, last modified is 2022)
+
+   2. So let's update:
+
+      ```bash
+      $ cd ~/Downloads/libconfig-1.4.5
+      $ wget http://git.savannah.gnu.org/gitweb/\?p\=config.git\;a\=blob_plain\;f\=config.sub\;hb\=HEAD
+      
+      $ wget http://git.savannah.gnu.org/gitweb/\?p\=config.git\;a\=blob_plain\;f\=config.guess\;hb\=HEAD
+      
+      # and rename them to config.sub and config.guess respectively:
+      #   $ mv {...} config.sub
+      #   $ mv {...} config.guess
+      ```
+
+      
+
+   3. Compile libconfig and install:
+
+      ```bash
+      cd libconfig-1.4.5 && ./configure && make -j$(nproc)
+      sudo make install
+      sudo ldconfig
+      sudo reboot 0
+      ```
+
+2. Continue to build library and install:
+
+   ```bash
+   cd ~/libbarrett
+   export CC=/usr/bin/clang
+   export CXX=/usr/bin/clang++
+   cd ~/libbarrett && cmake .
+   make -j$(nproc)
+   
+   # now install:
+   sudo make install
+   ```
+
+3. copy libbarrett configurations from `uwarl-robot_configs` repo for vertical config (program assume horizontal)
 
 
 
