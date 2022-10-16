@@ -1,4 +1,4 @@
-# Waterloo Steel V2 Upgrade [Archived]
+# Waterloo Steel V2 Platform Instructions
 
 [TOC]
 
