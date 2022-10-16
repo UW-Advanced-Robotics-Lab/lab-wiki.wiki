@@ -7,11 +7,7 @@ Outline and overview of works contributed by all members and alumnis from the **
 - Publication: https://uwaterloo.ca/waterloo-mechanical-systems-control-lab/publications
 
 ## Hardware System Architecture
-![system-arch](https://user-images.githubusercontent.com/15746225/168640577-158a7b11-472b-4bde-89d6-4b1c05a06aff.png)
-
-### Waterloo Steel V2 (Unification) WIP 🚧
-
-![V2 Plan](resources/Waterloo-steel-V3.jpg)
+<a href="resources/Hardware_Architecture_v2_final_(high-res).pdf"><img src="resources/Waterloo_steel_arch_v2_final.jpg" alt="Hardware Architecture Diagram V2 Final"></img></a>
 
 ## Demo Videos:
 

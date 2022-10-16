@@ -1,8 +1,10 @@
-# Waterloo Steel V2b Upgrade
+# Waterloo Steel V2 [Upgraded]
 
 [TOC]
 
 > :warning: As mentioned in the issue, we will be unifying the platform and upgrade to Ubuntu 18.04 + Melodic for hosting RT for WAM and SUMMIT synchronization. Jetson ORIN will be processing visions mostly
+
+<a href="resources/Hardware_Architecture_v2_final_(high-res).pdf"><img src="resources/Waterloo_steel_arch_v2_final.jpg" alt="Hardware Architecture Diagram V2 Final"></img></a>
 
 ## Spec Comparison
 
@@ -13,14 +15,14 @@ $ grep MemTotal /proc/meminfo
 
 
 
-|      | WAM PC                                    | Summit PC                                          | ADLink                                             | Orin    |
-| ---- | ----------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | ------- |
-| CPU  | Geode(TM) Integrated Processor by AMD PCS | Intel(R) Core(TM) i7-4790S CPU @ 3.20GHz           | Intel(R) Atom(TM) Processor E3950 @ 1.60GHz        |         |
-| Mem  | 993676 kB (1 GB)                          | 8079796 kB (8 GB)                                  | 7985864 kB (8 GB)                                  |         |
-|      | 2.6.38.2-ipipe                            | Linux version 4.4.0-64-generic (buildd@lgw01-56)ls | Linux version 5.4.192-rt74 (uwarl@uwarl-MXE210-18) |         |
-|      | 1 core                                    | 8 Processor \| 4 cores                             | 4 processor \| 4 cores                             |         |
-|      |                                           | 60W ?                                              | 25W-35.2W full load (recommend 40w supply)         | 15~60W  |
-| V    |                                           |                                                    | 6-36V                                              | *9-20v* |
+|      | WAM PC                                    | Summit PC                                          | ADLink                                             | Orin                                      |
+| ---- | ----------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | ----------------------------------------- |
+| CPU  | Geode(TM) Integrated Processor by AMD PCS | Intel(R) Core(TM) i7-4790S CPU @ 3.20GHz           | Intel(R) Atom(TM) Processor E3950 @ 1.60GHz        | Arm® Cortex®-A78AE v8.2 64-bit CPU 2.2GHz |
+| Mem  | 993676 kB (1 GB)                          | 8079796 kB (8 GB)                                  | 7985864 kB (8 GB)                                  | 32GB                                      |
+|      | 2.6.38.2-ipipe                            | Linux version 4.4.0-64-generic (buildd@lgw01-56)ls | Linux version 5.4.192-rt74 (uwarl@uwarl-MXE210-18) | Jetpack 5.0                               |
+|      | 1 core                                    | 8 Processor \| 4 cores                             | 4 processor \| 4 cores                             | 12 cores                                  |
+|      |                                           | 60W ?                                              | 25W-35.2W full load (recommend 40w supply)         | 15~60W                                    |
+| V    |                                           |                                                    | 6-36V                                              | *9-20v*                                   |
 
 
 
