@@ -7,7 +7,7 @@
 1. Power on the robot, wait for computers to auto-boot
 2. TODO - :construction_worker:@jack
 
-<a href="resources/Hardware_Architecture_v2_final_(high-res).pdf"><img src="resources/Waterloo_steel_arch_v2_final.jpg" alt="Hardware Architecture Diagram V2 Final"></img></a>
+<img src="resources/Waterloo_steel_arch_v2_final.jpg" alt="Hardware Architecture Diagram V2 Final"></img>
 
 ## Maintenance
 
