@@ -234,9 +234,89 @@ Version: ROS Melodic + Ubuntu 18.04 rt
      sudo udevadm trigger
      ```
 
- 
 
-#### Boot/Startup Scripts
+
+#### [⭐ A better version - Jack] RC Config for ROS and devices
+
+- Lets use system boot as a method to auto boot services, as they can be restarted easily with status logs
+
+- User system Permissions:
+
+  ```
+  sudo usermod -a -G dialout $USER 
+  sudo usermod -a -G root $USER
+  ```
+
+- Just modify the file from `uwarl-robot_configs` repository as needed
+
+- Configuration:
+
+  1. Clone configurations: 
+
+     ```bash
+     $ cd ~ && git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-robot_configs.git
+     ```
+
+  2. Make sure directories and ip are right in `~/uwarl-robot_configs/summit/user_services/environment`
+
+  3. Add to `~/.zshrc`:
+
+     ```bash
+      sudo cp ~/uwarl-robot_configs/summit/user_services/environment ~/.ros/
+     ```
+
+- Create auto roslaunch:
+
+  ```bash
+  $ cd ~
+  # load system services:
+  #[OPTIONAL] roscore only:
+  $ sudo cp uwarl-robot_configs/summit/user_services/roscore.service /usr/lib/systemd/user
+  #[this one] roscore and roslaunch:
+  $ sudo cp uwarl-robot_configs/summit/user_services/roscorelaunch@.service /usr/lib/systemd/user
+  #[OPTIONAL] depends on remote roscore:
+  $ sudo cp uwarl-robot_configs/summit/user_services/roslaunch@.service /usr/lib/systemd/user 
+  
+  # create launch for summit:
+  $ systemctl --user daemon-reload
+  $ systemctl --user enable roscorelaunch@summit_xl_bringup:summit_xl_complete.launch
+  
+  # Start at bootup instead of graphical login
+  sudo loginctl enable-linger $USER
+  ```
+
+- Check:
+
+  ```bash
+  # check system:
+  $ systemctl --user status roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  
+  # restart:
+  $ systemctl --user restart roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  
+  # stop:
+  $ systemctl --user stop roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  
+  # check log:
+  $ journalctl --user --user-unit=roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  # live:
+  $ journalctl --follow --user --user-unit=roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  ```
+
+- add to `~/zshrc/bashrc` for terminals:
+
+  ```bash
+  ### >>> Custom entries:
+  source /home/uwarl/uwarl-robot_configs/summit/summitxl_ros_config.zsh
+  # source /home/uwarl/uwarl-robot_configs/summit/summitxl_ros_config.bash # bash
+  ### <<<< EOF .
+  ```
+
+  
+
+#### [🛑 robotnik] RC Config for ROS and devices
+
+##### Boot/Startup Scripts:
 
 1. User system Permissions:
 
@@ -267,10 +347,7 @@ Version: ROS Melodic + Ubuntu 18.04 rt
    systemctl enable getty@ttyX.service
    ```
 
-
-
-
-#### RC Config for ROS and devices
+##### RC:
 
 1. Editor: `$ vim ~/.zshrc`
 
@@ -565,8 +642,24 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 
 
-## Axis Camera 
+## Axis Camera (AXIS M5013 Network Camera)
 
 - Noetic ROS : https://wiki.ros.org/axis_camera
   - Github: https://github.com/ros-drivers/axis_camera/tree/noetic-devel
+- Updated to M5013_5_51_7_6 from 5.50.3.1 
 
+
+
+## Velodyn (VLP 16)
+
+- ![Updated](resources/VLP_2022-10-19.png)
+
+- Updated to 3.0.41 on Oct-19,2022
+
+  - Now we have DHCP :) 
+
+- > ⚠️ Make sure the velodyn is on different subnet with the router, else you will not be able to use wifi at all due to conflicts
+
+## TP Link Router (Archer C7 v2)
+
+- Updated to 3.15.3 Build 180305 Rel.52658n (2018)
