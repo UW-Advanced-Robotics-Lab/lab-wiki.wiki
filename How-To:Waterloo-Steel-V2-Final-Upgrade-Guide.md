@@ -249,6 +249,24 @@ Version: ROS Melodic + Ubuntu 18.04 rt
   $ cd ~/UWARL_catkin_ws/src && git submodule update --init
   ```
 
+- Dependencies:
+
+  ```bash
+  ##### Manual install:
+  $ sudo apt-get install -y ros-melodic-transmission-interface ros-melodic-effort-controllers ros-melodic-joint-state-controller ros-melodic-navigation ros-melodic-ros-control ros-melodic-ros-controllers ros-melodic-velocity-controllers ros-melodic-control-toolbox ros-melodic-cmake-modules ros-melodic-serial ros-melodic-joystick-drivers ros-melodic-rosbridge-server ros-melodic-robot-localization ros-melodic-twist-mux ros-melodic-imu-tools ros-melodic-teb-local-planner ros-melodic-slam-gmapping ros-melodic-ackermann-msgs ros-melodic-rosbridge-suite
+  
+  $ sudo apt-get install ros-melodic-robot-state-publisher
+  $ sudo apt-get install ros-melodic-velodyn
+  
+  ##### Auto install dependencies:
+  # ROS Noetic
+  $ sudo apt-get install python3-rosdep
+  # ROS Melodic and earlier
+  $ sudo apt-get install python-rosdep
+  
+  $ rosdep install --from-paths src --ignore-src -r -y
+  ```
+
 - Setup ROS RC configurations as described in [[⭐ A better version - Jack] RC Config for ROS and devices](####[⭐ A better version - Jack] RC Config for ROS and devices)
 
 #### [:no_entry_sign: Manual] catkin_ws
@@ -676,6 +694,20 @@ Version: ROS Melodic + Ubuntu 18.04 rt
   - Now we have DHCP :) 
 
 - > ⚠️ Make sure the velodyn is on different subnet with the router, else you will not be able to use wifi at all due to conflicts
+
+- ROS: http://wiki.ros.org/velodyne/Tutorials/Getting%20Started%20with%20the%20Velodyne%20VLP16
+
+  ```bash
+  $ sudo apt-get install ros-melodic-velodyne
+  # test launch
+  $ roslaunch velodyne_pointcloud VLP16_points.launch	
+  $ rosnode list
+  $ rostopic echo /velodyne_points
+  # rviz:
+  $ rosrun rviz rviz -f velodyne
+  ```
+
+  
 
 ## TP Link Router (Archer C7 v2)
 
