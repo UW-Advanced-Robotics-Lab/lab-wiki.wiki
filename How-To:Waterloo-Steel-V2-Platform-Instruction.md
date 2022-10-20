@@ -2,12 +2,29 @@
 
 [TOC]
 
+<img src="resources/Waterloo_steel_arch_v2_final.jpg" alt="Hardware Architecture Diagram V2 Final"></img>
+
 ## Launch Instructions :construction:
 
 1. Power on the robot, wait for computers to auto-boot
-2. TODO - :construction_worker:@jack
 
-<img src="resources/Waterloo_steel_arch_v2_final.jpg" alt="Hardware Architecture Diagram V2 Final"></img>
+2. Check if default launch successful:
+
+   ```bash
+   # SSH into adlink mxe211 (summit)
+   $ ssh uwarl@192.168.1.11
+   
+   # check if summit bringup is successful
+   $ systemctl status --user roscorelaunch@summit_xl_bringup:summit_xl_complete.launch
+   
+   # stop/restart
+   $ systemctl stop/restart --user roscorelaunch@summit_xl_bringup:summit_xl_complete.launch
+   
+   # [DEBUG]
+   $ journalctl --user --user-unit=roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service > log.txt
+   # [DEBUG] - Live Stream:
+   $ journalctl --follow --user --user-unit=roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+   ```
 
 ## Maintenance
 
@@ -42,5 +59,18 @@ $	cat /etc/modprobe.d/pcan.conf
 ```bash
 # check driver status
 $ systemctl status ds4drv.service
+```
+
+
+
+## Scripts
+
+### Git:
+
+```bash
+# list all repo under catkin_ws/src and their git status
+$ find . -maxdepth 1 -type d -execdir sh -c 'cd {}; pwd ;git status; git remote -v; echo "----------\n\"' \;
+# [uwarl-robot_configs] now in zshrc aliasing:
+$ git-status-all
 ```
 

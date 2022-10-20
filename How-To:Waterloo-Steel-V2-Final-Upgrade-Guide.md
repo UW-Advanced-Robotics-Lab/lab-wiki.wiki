@@ -236,6 +236,96 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 
 
+#### [:star: A better version] UWARL ROS Catkin Workspace Setup
+
+- Clone:
+
+  ```bash
+  # workspace:
+  $ cd ~ && mkdir -p ~/UWARL_catkin_ws/src
+  # clone --> to the src/ 
+  $ git clone --recursive git@github.com:UW-Advanced-Robotics-Lab/SUMMIT-catkin_ws.git ~/UWARL_catkin_ws/src
+  # recursive submodules:
+  $ cd ~/UWARL_catkin_ws/src && git submodule update --init
+  ```
+
+- Setup ROS RC configurations as described in [[⭐ A better version - Jack] RC Config for ROS and devices](####[⭐ A better version - Jack] RC Config for ROS and devices)
+
+#### [:no_entry_sign: Manual] catkin_ws
+
+1. Install dependencies:
+
+   ```bash
+   $ sudo apt-get install -y ros-melodic-transmission-interface ros-melodic-effort-controllers ros-melodic-joint-state-controller ros-melodic-navigation ros-melodic-ros-control ros-melodic-ros-controllers ros-melodic-velocity-controllers ros-melodic-control-toolbox ros-melodic-cmake-modules ros-melodic-serial ros-melodic-joystick-drivers ros-melodic-rosbridge-server ros-melodic-robot-localization ros-melodic-twist-mux ros-melodic-imu-tools ros-melodic-teb-local-planner ros-melodic-slam-gmapping ros-melodic-ackermann-msgs ros-melodic-rosbridge-suite
+   ```
+
+2. Clone repos:
+
+   1. System Monitor:`$ git clone https://github.com/RobotnikAutomation/system_monitor.git`
+   2. Robot State: `$ sudo apt-get install ros-melodic-robot-state-publisher`
+   3. Velodyne: `$ sudo apt-get install ros-melodic-velodyne`
+   4. Teb Local Planner: `git clone https://github.com/rst-tu-dortmund/teb_local_planner.git`
+   5. :red_circle: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-summit_xl_robot.git`
+   6. :orange: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-summit_xl_common.git`
+   7. (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-summit_xl_sim.git`
+   8. (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-robotnik_msgs.git`
+   9. (UWARL) BASE HW: `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-robotnik_base_hw.git`
+   10. :orange: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-robotnik_sensors.git`
+   11. :orange: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-multimap_server.git`
+
+3. Result:
+
+   Your `catkin_ws` will be as below:
+
+   ```
+   .
+   ├── barrett-ros-pkg
+   ├── rcomponent
+   ├── robotnik_pad
+   ├── system_monitor
+   ├── teb_local_planner
+   ├── uwarl-multimap_server
+   ├── uwarl-robotnik_base_hw
+   ├── uwarl-robotnik_msgs
+   ├── uwarl-robotnik_sensors
+   ├── uwarl-summit_xl_common
+   ├── uwarl-summit_xl_robot
+   └── uwarl-summit_xl_sim
+   
+   ```
+
+4. Build base_hw dpkg:
+
+   1. `sudo dpkg -i uwarl-robotnik_base_hw/lib/ros-melodic-robotnik-base-hw-lib_****_amd64.deb`
+
+   2. >  :warning: In Melodic, you will see errror on dependency `melodic-msgs`, which is not available in melodic server, and required a local build, which will be done later with catkin build, just ignore this error
+
+   3. > :notebook: we can actually build one :D
+      >
+      > ```bash
+      > $ cd uwarl-robotnik_msgs
+      > $ catkin build --this
+      > $ bloom-generate rosdebian --os-name ubuntu --ros-distro melodic
+      > $ fakeroot debian/rules binary
+      > ```
+      >
+      > - now `dpkg`
+
+5. Install all dependencies;
+
+   ```bash
+   # ROS Noetic
+   $ sudo apt-get install python3-rosdep
+   # ROS Melodic and earlier
+   $ sudo apt-get install python-rosdep
+   
+   $ rosdep install --from-paths src --ignore-src -r -y
+   ```
+
+6. 🚧 ==TO-DO: concatenate entire packages into a new repo with every repos as submodules==
+
+   
+
 #### [⭐ A better version - Jack] RC Config for ROS and devices
 
 - Lets use system boot as a method to auto boot services, as they can be restarted easily with status logs
@@ -480,79 +570,6 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
    
 
-#### catkin_ws
-
-1. Install dependencies:
-
-   ```bash
-   $ sudo apt-get install -y ros-melodic-transmission-interface ros-melodic-effort-controllers ros-melodic-joint-state-controller ros-melodic-navigation ros-melodic-ros-control ros-melodic-ros-controllers ros-melodic-velocity-controllers ros-melodic-control-toolbox ros-melodic-cmake-modules ros-melodic-serial ros-melodic-joystick-drivers ros-melodic-rosbridge-server ros-melodic-robot-localization ros-melodic-twist-mux ros-melodic-imu-tools ros-melodic-teb-local-planner ros-melodic-slam-gmapping ros-melodic-ackermann-msgs ros-melodic-rosbridge-suite
-   ```
-
-2. Clone repos:
-
-   1. System Monitor:`$ git clone https://github.com/RobotnikAutomation/system_monitor.git`
-   2. Robot State: `$ sudo apt-get install ros-melodic-robot-state-publisher`
-   3. Velodyne: `$ sudo apt-get install ros-melodic-velodyne`
-   4. Teb Local Planner: `git clone https://github.com/rst-tu-dortmund/teb_local_planner.git`
-   5. :red_circle: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-summit_xl_robot.git`
-   6. :orange: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-summit_xl_common.git`
-   7. (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-summit_xl_sim.git`
-   8. (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-robotnik_msgs.git`
-   9. (UWARL) BASE HW: `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-robotnik_base_hw.git`
-   10. :orange: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-robotnik_sensors.git`
-   11. :orange: (UWARL) `git clone git@github.com:UW-Advanced-Robotics-Lab/uwarl-multimap_server.git`
-
-3. Result:
-
-   Your `catkin_ws` will be as below:
-
-   ```
-   .
-   ├── barrett-ros-pkg
-   ├── rcomponent
-   ├── robotnik_pad
-   ├── system_monitor
-   ├── teb_local_planner
-   ├── uwarl-multimap_server
-   ├── uwarl-robotnik_base_hw
-   ├── uwarl-robotnik_msgs
-   ├── uwarl-robotnik_sensors
-   ├── uwarl-summit_xl_common
-   ├── uwarl-summit_xl_robot
-   └── uwarl-summit_xl_sim
-   
-   ```
-
-4. Build base_hw dpkg:
-
-   1. `sudo dpkg -i uwarl-robotnik_base_hw/lib/ros-melodic-robotnik-base-hw-lib_****_amd64.deb`
-   2. >  :warning: In Melodic, you will see errror on dependency `melodic-msgs`, which is not available in melodic server, and required a local build, which will be done later with catkin build, just ignore this error
-   3. > :notebook: we can actually build one :D
-      >
-      > ```bash
-      > $ cd uwarl-robotnik_msgs
-      > $ catkin build --this
-      > $ bloom-generate rosdebian --os-name ubuntu --ros-distro melodic
-      > $ fakeroot debian/rules binary
-      > ```
-      >
-      > - now `dpkg`
-
-5. Install all dependencies;
-
-   ```bash
-   # ROS Noetic
-   $ sudo apt-get install python3-rosdep
-   # ROS Melodic and earlier
-   $ sudo apt-get install python-rosdep
-   
-   $ rosdep install --from-paths src --ignore-src -r -y
-   ```
-
-6. 🚧 ==TO-DO: concatenate entire packages into a new repo with every repos as submodules==
-
-   
-
 ### Local Summit-PC Catkin-ws:
 
 #### UWARL Repo Versions Backed:
@@ -587,11 +604,11 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 
 
-### Commands:
+### 
 
-1. `$ systemctl status/start/stop/restart {service-name}.service`: 
-   1. `ds4drv` : PS 4 controller
-2. `$ journalctl -u service-name.service -b`: check current boot log message for systemctl
+---
+
+
 
 ## Jetson ORIN
 
@@ -663,3 +680,10 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 ## TP Link Router (Archer C7 v2)
 
 - Updated to 3.15.3 Build 180305 Rel.52658n (2018)
+
+
+
+
+
+
+
