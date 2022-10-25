@@ -226,8 +226,14 @@ Version: ROS Melodic + Ubuntu 18.04 rt
      KERNEL=="ttyUSB[0-9]*", ATTRS{idProduct}=="6001", ATTRS{serial}=="FTA31EZ3", NAME="%k", SYMLINK="ttyUSB_PX4", GROUP="dialout", MODE="0666"
      ```
 
-  3. reload and restart rules:
+     If using USB-to-microUSB:
 
+     ```bash
+     KERNEL=="ttyUSB[0-9]*", OWNER="summit", GROUP="dialout", MODE="0666"
+     SUBSYSTEM=="tty", ATTRS{idVendor}=="26ac", ATTRS{idProduct}=="0011", NAME="%k", SYMLINK="tty_PX4", GROUP="dialout", MODE="0666"
+  
+  3. reload and restart rules:
+  
      ```bash
      sudo service udev reload 
      sudo service udev restart 
@@ -387,7 +393,10 @@ Version: ROS Melodic + Ubuntu 18.04 rt
   
   # create launch for summit:
   $ systemctl --user daemon-reload
-  $ systemctl --user enable roscorelaunch@summit_xl_bringup:summit_xl_complete.launch
+  $ systemctl --user enable roscorelaunch@waterloo_steel_bringup:waterloo_steel_summit.launch
+  
+  # uninstall:
+  $ systemctl --user disable roscorelaunch@waterloo_steel_bringup:waterloo_steel_summit.launch
   
   # Start at bootup instead of graphical login
   sudo loginctl enable-linger $USER
@@ -397,18 +406,18 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
   ```bash
   # check system:
-  $ systemctl --user status roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  $ systemctl --user status roscorelaunch@waterloo_steel_bringup:waterloo_steel_summit.launch.service
   
   # restart:
-  $ systemctl --user restart roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  $ systemctl --user restart roscorelaunch@waterloo_steel_bringup:waterloo_steel_summit.launch.service
   
   # stop:
-  $ systemctl --user stop roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  $ systemctl --user stop roscorelaunch@waterloo_steel_bringup:waterloo_steel_summit.launch.service
   
   # check log:
-  $ journalctl --user --user-unit=roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  $ journalctl --user --user-unit=roscorelaunch@waterloo_steel_bringup:waterloo_steel_summit.launch.service
   # live:
-  $ journalctl --follow --user --user-unit=roscorelaunch@summit_xl_bringup:summit_xl_complete.launch.service
+  $ journalctl --follow --user --user-unit=roscorelaunch@waterloo_steel_bringup:waterloo_steel_summit.launch.service
   ```
 
 - add to `~/zshrc/bashrc` for terminals:
@@ -428,9 +437,10 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 1. User system Permissions:
 
-   ```
+   ```bash
    sudo usermod -a -G dialout $USER 
    sudo usermod -a -G root $USER
+   sudo usermod -a -G tty $USER 				# for Pixhawk
    ```
 
 2. Auto-login: `sudo systemctl edit getty@ttyX` with X=1,2,3,4

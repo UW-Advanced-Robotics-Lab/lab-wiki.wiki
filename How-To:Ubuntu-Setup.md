@@ -103,6 +103,7 @@ $ sudo apt install protobuf-c-compiler
 - Xfce4 (default): `sudo apt install xfce4`
 - switch xfce4:
   - `sudo update-alternatives --config x-session-manager `
+  - xfce4 is much smoother than gnome
 
 
 ## Manually backup a directory of files:
