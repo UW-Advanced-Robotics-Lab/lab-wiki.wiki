@@ -119,3 +119,6 @@ $ sudo apt install protobuf-c-compiler
 
 
 
+## UDEV
+
+- http://www.clearpathrobotics.com/assets/guides/kinetic/ros/Udev%20Rules.html
