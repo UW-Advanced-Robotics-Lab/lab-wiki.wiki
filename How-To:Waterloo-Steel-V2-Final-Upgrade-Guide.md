@@ -638,7 +638,79 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 
 
-## Jetson ORIN
+## Jetson AGX ORIN
+
+### RT Kernel
+
+> :rotating_light:"real-time" does not mean "faster". It means "lower and stable latency". Response times may even be a little longer than in a standard Linux kernel, but they will always be the same. [(cite:peak-sys)](https://www.peak-system.com/fileadmin/media/linux/index.htm)
+
+#### Reference
+
+- **JetPack 5.0.2 | Jetson Linux r35.1** : available from here
+- Official linux instruction: https://docs.nvidia.com/jetson/archives/r35.1/DeveloperGuide/text/SD/Kernel/KernelCustomization.html#using-the-jetson-linux-real-time-kernel-package
+- Jetson Linux Doc:https://developer.download.nvidia.com/embedded/L4T/r35_Release_v1.0/Jetson_Linux_Release_Notes_r35.1.pdf
+
+#### Instruction on compiling on ORIN:
+
+1. Install the latest kernel
+
+2. and download the kernel source
+
+3. Apply RT patches & Compile:
+
+   ```bash
+   uwarl-orin•Linux_for_Tegra/source/public» cd kernel                                                                                                                                                                                  [14:11:18]
+   uwarl-orin•source/public/kernel» ls                                                                                                                                                                                                  [14:11:21]
+   kernel-5.10  nvethernetrm  nvgpu  nvidia
+   
+   uwarl-orin•source/public/kernel» ./kernel-5.10/scripts/rt-patch.sh apply-patches                                                                                                                                                     [14:11:22]
+   The PREEMPT RT patches have been successfully applied!
+   uwarl-orin•source/public/kernel» cd -                                                                                                                                                                                                [14:11:26]
+   ~/JX_linux/Linux_for_Tegra/source/public
+   uwarl-orin•Linux_for_Tegra/source/public» ./nvbuild.sh -o $PWD/kernel_out
+   
+   
+   [waitttting]
+   
+   # prepare kernel source tree
+   $ cd kernel_out/arch/arm64/boot
+   
+   # back old image:
+   $ sudo mv /boot/Image /boot/Image.bak.date
+   
+   # place new-compiled image
+   $ sudo cp Image /boot
+   
+   # NOTE: if NVME is used for boot with jetsonhack, then:
+   $ sudo mount /dev/mmcblk0p1 /mnt
+   $ cp -r /boot/* /mnt/boot/
+   #is required to make it effective, as the boot actually boot from emmc/boot always, and then directed to nvme by service
+   
+   # reboot:
+   sudo reboot
+   
+   # check
+   $ uname -a
+   
+   #------ Result ------#
+   # Before:
+   > Linux ubuntu 5.10.104-tegra #1 SMP PREEMPT Wed Aug 10 20:17:07 PDT 2022 aarch64 aarch64 aarch64 GNU/Linux
+   # After:
+   > Linux ubuntu 5.10.104-rt63-tegra #1 SMP PREEMPT RT Thu Nov 10 15:11:56 EST 2022 aarch64 aarch64 aarch64 GNU/Linux
+   ```
+
+#### compiling on external PC
+
+- `sudo apt install flex`
+
+- and require cross compile
+
+  - ```
+    export CROSS_COMPILE_AARCH64_PATH={path}/Toolchain_gcc_9.3/
+    export CROSS_COMPILE_AARCH64={path}/Toolchain_gcc_9.3/bin/aarch64-buildroot-linux
+    ```
+
+- 
 
 ### install libbarrett
 
@@ -727,5 +799,5 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 
 
-
+nvme
 

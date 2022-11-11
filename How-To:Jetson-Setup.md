@@ -31,6 +31,22 @@
 1. Partition NVMe into swap / boot / filesystems
 2. setup for direct booting: https://jetsonhacks.com/2020/05/29/jetson-xavier-nx-run-from-ssd/
 
+> :warning: To upgrade OS, you need to copy from ssd/boot to emmc/boot:
+>
+> ```bash
+> sudo mount /dev/mmcblk0p1 /mnt
+> cp -r /boot/* /mnt/boot/
+> ```
+>
+> - Because, the system boot from emmc and is directed to nvme by service, hence, local modification of boot on nvme would not affect the OS at all. Hence a reverse sync by copying over is required.
+
+
+
+## Kernel
+
+- https://developer.ridgerun.com/wiki/index.php/NVIDIA_Jetson_Orin/JetPack_5.0.2/Compiling_Code/Kernel
+- 
+
 
 
 ----
