@@ -1,23 +1,177 @@
 > ⚠️ Last updated: Sept. 21, 2022
 
-# Recommended Tool-sets:
-## oh-my-zsh
+[TOC]
+
+# Jetson AGX Orin - RT Kernel Final Guide:
+
+> :notebook: TAG: jetson_35.1
+
+1. Inside `{JetPack}/Linux_for_Tegra`
+
+   1. sync all source file `$ ./source_sync.sh -t jetson_35.1`
+
+   2. RT kernel:
+
+      ```bash
+      $ export TEGRA={JetPack}/Linux_for_Tegra # for convenience
+      $ cd $TEGRA/sources/kernel
+      $ ./kernel-5.10/scripts/rt-patch.sh apply-patches
+      ### OUTPUT:
+      #> The PREEMPT RT patches have been successfully applied!
+      ```
+
+2. Compile custom kernel:
+
+   1. In your browser, go to https://developer.nvidia.com/embedded/jetson-linux-archive.
+
+   2. Locate and download the Jetson Linux source files for your release.
+
+   3. Extract the `.tbz2` file:
+
+      ```bash
+      $ tar -xjf public_sources.tbz2
+      ```
+
+   4. Extract the kernel source file:
+
+      ```bash
+      $ cd Linux_for_Tegra/source/public
+      $ tar –xjf kernel_src.tbz2
+      ```
+
+      This extracts the kernel source to the `kernel/`subdirectory.
+
+   5. (ON NON-Jetson PC) Cross Compile:
+
+      ```bash
+      $ export CROSS_COMPILE_AARCH64_PATH=<toolchain-path>
+      $ export CROSS_COMPILE_AARCH64=<toolchain-path>/bin/aarch64-buildroot-linux-gnu-
+      ```
+
+   6. Kernel out:
+
+      ```bash
+      $ cd {somewhere}/kernel_out
+      $ export kernel_out={somewhere}/kernel_out
+      ```
+
+   7. Build:
+
+      ```bash
+      $ ./nvbuild.sh -o $kernel_out
+      ```
+
+3. Apply built to the Tegra Package:
+
+   1. Replace `{JetPack}/Linux_for_Tegra/rootfs/usr/lib/modules/arm64/kernel/drivers/gpu/nvgpu/nvgpu.ko`with a copy of this file:
+
+      ```bash
+      $ sudo cp $kernel_out/drivers/gpu/nvgpu/nvgpu.ko $TEGRA/rootfs/usr/lib/modules/5.10.104-tegra/kernel/drivers/gpu/nvgpu/nvgpu.ko
+      ```
+
+   2. For the device tree, replace the files in `Linux_for_Tegra/kernel/dtb/` with a copy from:
+
+      ```bash
+      $ sudo cp -r $kernel_out/arch/arm64/boot/dts/nvidia/ $TEGRA/kernel/dtb/
+      ```
+
+   3. Replace `Linux_for_Tegra/kernel/Image` with a copy of this file:
+
+      ```bash
+      $ sudo cp $kernel_out/arch/arm64/boot/Image $TEGRA/kernel/Image
+      ```
+
+   4. Optionally, archive the installed kernel modules:
+
+      ```bash
+      $ cd <modules_install_path>
+      $ tar --owner root --group root -cjf kernel_supplements.tbz2 lib/modules
+      ```
+
+      You can use the installed modules to provide the contents of `/lib/modules/<kernel_version>/` on the target system. Before you run `apply_binaries.sh`, make a copy of this archive to replace the one at this location on the target device:
+
+      ```bash
+      Linux_for_Tegra/kernel/kernel_supplements.tbz2
+      ```
+
+4. To set up an NVMe drive manually for booting
+
+   1. For this method, confirm that the device can boot successfully from eMMC. If it cannot, correct the problem by flashing to eMMC first.
+
+   2. Connect the NVMe drive to the host computer.
+
+   3. Check the NVMe drive’s device name (e.g. /dev/nvme0n1):
+
+      ```bash
+      $ lsblk -d -p | grep nvme | cut -d\ -f  1
+      ```
+
+      > Note that there must be two spaces after the ‑d\.
+
+   4. Create a new GPT
+
+      ```bash
+      $ sudo parted /dev/nvme0n1 mklabel gpt
+      ```
+
+   5. Create Partition:
+
+      ```bash
+      $ sudo parted /dev/nvme0n1 mkpart APP 0GB 500GB
+      ```
+
+   6. Format APP as an ext4 partition and mount it.
+
+      ```bash
+      $ sudo mkfs.ext4 /dev/nvme0n1p1 
+      $ sudo mount /dev/nvme0n1p1 /mnt
+      ```
+
+5. Flash to NVMe on Jetson from Host PC:
+
+   ```bash
+   $ cd $TEGRA 
+   $ sudo BOOTDEV=nvme0n1p1 ./flash.sh jetson-agx-orin-devkit nvme0n1p1
+   
+   
+   ###
+   #$ sudo mkdir tmp_system 
+   #$ sudo mount bootloader/system.img.raw ./tmp_system 
+   #$ sudo rsync -axHAWX --numeric-ids --info=progress2 --exclude=/proc ./tmp_system/ /mnt
+   ```
+
+6. Boot Computer and enter BIO with [ESC] at boot screen
+
+   1. configure boot order to the `nvme` over `emmc`
+
+7. [WHACKY ALERT] $kernel_out is actually part of the kernel headers , so I just copy over to the header and renamed the original header to contain rt `$TEGRA/rootfs/usr/src/linux-headers-5.10.104-rt63-tegra-ubuntu20.04_aarch64/kernel-5.10`
+
+----
+
+# Common
+
+## Recommended Tool-sets:
+
+### oh-my-zsh
+
 - install zsh first `sudo apt install zsh`
 - https://github.com/ohmyzsh/ohmyzsh
 
-## tmux
+### tmux
+
 - https://linuxize.com/post/getting-started-with-tmux/
 - Pretty/Easy-to-use Custom Mod: https://www.hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/ (except ctrl-b mod)
 
-## Fan-Control
+### Fan-Control
+
 - https://github.com/yqlbu/fan-control
 
-# Jetson Links:
+### Jetson Links:
+
 - [Wiki - Jetson ZOO](https://elinux.org/Jetson_Zoo): guide to everything that has to be installed manually, add-on packages on NVIDIA Jetson
 
 
 
-----
 # JETSON AGX ORIN [uwarl-orin]:
 - [Review page from Jetson Hacks](https://jetsonhacks.com/2022/04/04/nvidia-jetson-agx-orin-developer-kit/)
 > Jetson AGX Orin delivers a 3-6X performance gain over Jetson AGX Xavier.
@@ -28,6 +182,9 @@
 - **Ubuntu 20.04** , **12 core**, **32MB DDR5 Memory**
 
 ## NVMe SSD Installation & bootsetup
+
+> :warning: You do not need this step anymore, with latest SDK, you can install directly onto NVMe, instead of this wacky setup
+
 1. Partition NVMe into swap / boot / filesystems
 2. setup for direct booting: https://jetsonhacks.com/2020/05/29/jetson-xavier-nx-run-from-ssd/
 
@@ -40,12 +197,13 @@
 >
 > - Because, the system boot from emmc and is directed to nvme by service, hence, local modification of boot on nvme would not affect the OS at all. Hence a reverse sync by copying over is required.
 
-
-
 ## Kernel
 
 - https://developer.ridgerun.com/wiki/index.php/NVIDIA_Jetson_Orin/JetPack_5.0.2/Compiling_Code/Kernel
-- 
+
+## Direct NVMe Install
+
+https://media.digikey.com/pdf/Data%20Sheets/Seeed%20Technology/Flashing_Booting_the_Target_Device_NVIDIA_Docs.pdf
 
 
 

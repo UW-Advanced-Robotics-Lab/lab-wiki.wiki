@@ -98,9 +98,18 @@ $ sudo apt install protobuf-c-compiler
 3. `$ arp -a` : Scan Local Network Devices and IPs
 4. `$ tree -L 1`: list hierarchy of directory in depth=1
 
-## Remote Desktop Setup (WLAN):
-- 🔥 xrdp with gnome: https://www.hiroom2.com/2018/04/29/ubuntu-1804-xrdp-gnome-en/
-- Xfce4 (default): `sudo apt install xfce4`
+## Remote Desktop Setup - XRDP (WLAN):
+
+- XRDP: `$ sudo apt install xrdp`
+
+### (Extra):
+
+- 🔥 xrdp with gnome: https://www.hiroom2.com/2018/04/29/ubuntu-1804-xrdp-gnome-en/ 
+
+  - > :rotating_light: But it's heavy and slow, hence, not preferred
+
+- Xfce4 (default): `$ sudo apt install xfce4`
+
 - switch xfce4:
   - `sudo update-alternatives --config x-session-manager `
   - xfce4 is much smoother than gnome

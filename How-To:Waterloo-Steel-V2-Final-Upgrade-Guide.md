@@ -60,6 +60,10 @@ Version: ROS Melodic + Ubuntu 18.04 rt
          >
          > but , WAM requires netdev `make -C driver NET=NETDEV_SUPPORT`
 
+         - With WAM Custom RT Kernel on Jetson:
+           - define the installed kernel out: `$ export kernel_out="$HOME/JX_linux/Linux_for_Tegra/source/public/kernel_out/"`
+           - make: ` $ make -C driver NET=NETDEV_SUPPORT KERNEL_LOCATION=$kernel_out`
+         
       2. `$ sudo make install`
 
    2. check `cat /proc/pcan`
@@ -681,10 +685,12 @@ Version: ROS Melodic + Ubuntu 18.04 rt
    # place new-compiled image
    $ sudo cp Image /boot
    
+   #### Ifff NVME installed
    # NOTE: if NVME is used for boot with jetsonhack, then:
    $ sudo mount /dev/mmcblk0p1 /mnt
    $ cp -r /boot/* /mnt/boot/
    #is required to make it effective, as the boot actually boot from emmc/boot always, and then directed to nvme by service
+   ####
    
    # reboot:
    sudo reboot
@@ -697,6 +703,13 @@ Version: ROS Melodic + Ubuntu 18.04 rt
    > Linux ubuntu 5.10.104-tegra #1 SMP PREEMPT Wed Aug 10 20:17:07 PDT 2022 aarch64 aarch64 aarch64 GNU/Linux
    # After:
    > Linux ubuntu 5.10.104-rt63-tegra #1 SMP PREEMPT RT Thu Nov 10 15:11:56 EST 2022 aarch64 aarch64 aarch64 GNU/Linux
+   
+   
+   #### Build PCAN with custom kernel with NETDEV:
+   uwarl-orin•~/JX_linux/peak-linux-driver-8.15.2» export kernel_loc="$HOME/JX_linux/Linux_for_Tegra/source/public/kernel/"                                                                                                                              
+   uwarl-orin•~/JX_linux/peak-linux-driver-8.15.2» make -C driver NET=NETDEV_SUPPORT KERNEL_LOCATION=$kernel_loc
+   # install:
+   uwarl-orin•~/JX_linux/peak-linux-driver-8.15.2» sudo make install KERNEL_LOCATION=$kernel_out
    ```
 
 #### compiling on external PC
