@@ -4,23 +4,11 @@
 
 # Jetson AGX Orin - RT Kernel Final Guide:
 
-> :notebook: TAG: jetson_35.1
+> :notebook: TAG: jetson_35.1, the public release DOES NOT HAVE RT KERNEL, SAD!!
+>
+> - So you have to compile from source:
 
-1. Inside `{JetPack}/Linux_for_Tegra`
-
-   1. sync all source file `$ ./source_sync.sh -t jetson_35.1`
-
-   2. RT kernel:
-
-      ```bash
-      $ export TEGRA={JetPack}/Linux_for_Tegra # for convenience
-      $ cd $TEGRA/sources/kernel
-      $ ./kernel-5.10/scripts/rt-patch.sh apply-patches
-      ### OUTPUT:
-      #> The PREEMPT RT patches have been successfully applied!
-      ```
-
-2. Compile custom kernel:
+1. Compile custom kernel:
 
    1. In your browser, go to https://developer.nvidia.com/embedded/jetson-linux-archive.
 
@@ -36,63 +24,83 @@
 
       ```bash
       $ cd Linux_for_Tegra/source/public
+      $ export TEGRA=$HOME/{somewhere}/Linux_for_Tegra/source/public
       $ tar –xjf kernel_src.tbz2
       ```
 
       This extracts the kernel source to the `kernel/`subdirectory.
 
-   5. (ON NON-Jetson PC) Cross Compile:
+   5. Apply RT Kernel: 
+
+      ```bash
+      $ cd $TEGRA/kernel
+      $ ./kernel-5.10/scripts/rt-patch.sh apply-patches
+      ### OUTPUT:
+      #> The PREEMPT RT patches have been successfully applied!
+      ```
+
+   6. :no_entry_sign:**(ON NON-Jetson PC)** Cross Compile:
 
       ```bash
       $ export CROSS_COMPILE_AARCH64_PATH=<toolchain-path>
       $ export CROSS_COMPILE_AARCH64=<toolchain-path>/bin/aarch64-buildroot-linux-gnu-
       ```
 
-   6. Kernel out:
+   7. Kernel out:
 
       ```bash
       $ cd {somewhere}/kernel_out
       $ export kernel_out={somewhere}/kernel_out
       ```
 
-   7. Build:
+   8. Build:
 
       ```bash
-      $ ./nvbuild.sh -o $kernel_out
+      $ cd $TEGRA && ./nvbuild.sh -o $kernel_out
       ```
 
-3. Apply built to the Tegra Package:
+2. Apply built to the root:
 
-   1. Replace `{JetPack}/Linux_for_Tegra/rootfs/usr/lib/modules/arm64/kernel/drivers/gpu/nvgpu/nvgpu.ko`with a copy of this file:
+   1. Replace `/boot/Image` with a copy of this file:
 
       ```bash
-      $ sudo cp $kernel_out/drivers/gpu/nvgpu/nvgpu.ko $TEGRA/rootfs/usr/lib/modules/5.10.104-tegra/kernel/drivers/gpu/nvgpu/nvgpu.ko
+      # a copy backup:
+      $ sudo mv /boot/kernel/Image /boot/kernel/Image.bak.non-rt
+      # override:
+      $ sudo cp $kernel_out/arch/arm64/boot/Image /boot/kernel/Image
       ```
 
-   2. For the device tree, replace the files in `Linux_for_Tegra/kernel/dtb/` with a copy from:
+   4. Reboot:
 
       ```bash
-      $ sudo cp -r $kernel_out/arch/arm64/boot/dts/nvidia/ $TEGRA/kernel/dtb/
+      $ sudo reboot 0
       ```
 
-   3. Replace `Linux_for_Tegra/kernel/Image` with a copy of this file:
+3. Compile PCAN with this custom rt-kernel:
 
-      ```bash
-      $ sudo cp $kernel_out/arch/arm64/boot/Image $TEGRA/kernel/Image
-      ```
+   ```bash
+   # download driver:
+   $ wget https://www.peak-system.com/fileadmin/media/linux/files/peak-linux-driver-8.15.2.tar.gz
+   
+   # unzip:
+   $ tar -xzf peak-linux-driver-8.15.2.tar.gz
+   
+   # define sth:
+   $ export kernel_out=/home/uwarl-orin/JX_Linux/kernel_out
+   
+   # build driver with netdev and specified kernel:
+   # doesnt work: $ make -C driver NET=NETDEV_SUPPORT KERNEL_LOCATION=$kernel_out 
+   $ make NET=NETDEV_SUPPORT KERNEL_LOCATION=$kernel_out
+   
+   # install:
+   $ make install KERNEL_LOCATION=$kernel_out
+   
+   # GUCCI
+   ```
 
-   4. Optionally, archive the installed kernel modules:
-
-      ```bash
-      $ cd <modules_install_path>
-      $ tar --owner root --group root -cjf kernel_supplements.tbz2 lib/modules
-      ```
-
-      You can use the installed modules to provide the contents of `/lib/modules/<kernel_version>/` on the target system. Before you run `apply_binaries.sh`, make a copy of this archive to replace the one at this location on the target device:
-
-      ```bash
-      Linux_for_Tegra/kernel/kernel_supplements.tbz2
-      ```
+   > :warning: NETDEV support is needed for WAM
+   >
+   > :warning: Kernel location should be the compiled kernel output with RT-kernel, the `/usr/src` does not contain rt-kernel with custom build
 
 4. To set up an NVMe drive manually for booting
 
@@ -145,6 +153,8 @@
    1. configure boot order to the `nvme` over `emmc`
 
 7. [WHACKY ALERT] $kernel_out is actually part of the kernel headers , so I just copy over to the header and renamed the original header to contain rt `$TEGRA/rootfs/usr/src/linux-headers-5.10.104-rt63-tegra-ubuntu20.04_aarch64/kernel-5.10`
+
+1. XFCE XRDP: https://www.hiroom2.com/ubuntu-2004-xrdp-xfce-en/
 
 ----
 

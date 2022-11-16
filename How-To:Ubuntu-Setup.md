@@ -82,7 +82,7 @@ $ sudo apt install protobuf-c-compiler
 
 6. driver loading; `$ sudo modprobe pcan`
 
-7. check if loaded: `$ dmesg | grep pcan`
+7. check if loaded: `$ sudo dmesg | grep pcan`
 
    - > 🟠 If dmseg failed: operation note permitted
 

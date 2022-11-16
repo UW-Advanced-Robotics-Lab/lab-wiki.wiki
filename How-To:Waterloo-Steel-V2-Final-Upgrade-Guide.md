@@ -50,7 +50,7 @@ Version: ROS Melodic + Ubuntu 18.04 rt
 
 ### Robotnik Summit XL
 
-#### PeakCAN
+#### PeakCANpcan
 
 1. Install PeakCAN if have not
 
