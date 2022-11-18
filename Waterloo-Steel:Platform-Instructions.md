@@ -50,7 +50,7 @@ This will serve as the foundation for managing `UWARL_catkin_ws/src`
 3. Robot ROS Configuration Files & Scripts & instructions on semi-automated installation:
     --> https://github.com/UW-Advanced-Robotics-Lab/uwarl-robot_configs
 
-> :warning: For additional Guides, Please follow [UWARL Wiki Guide](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/wiki/How-To%3AWaterloo-Steel-V2-Final-Upgrade-Guide)
+> :warning: For additional Guides, Please follow [UWARL Wiki Guide](https://github.com/UW-Advanced-Robotics-Lab/lab-wiki/wiki/How-To%3AWaterloo-Steel-V2-Final-Upgrade-Guide)
 
 ## Usage Guide:
 ### Modifications:

@@ -37,7 +37,7 @@
 
 
 #### Template:
-1. IEEE Journal + Jack's Modification for Glossaries and Natbib: [link](https://github.com/UW-Advanced-Robotics-Lab/lab-public-documentation/tree/main/Latex_Template/IEEE_journal_draft_custom_jx)
+1. IEEE Journal + Jack's Modification for Glossaries and Natbib: [link](https://github.com/UW-Advanced-Robotics-Lab/lab-wiki/tree/main/Latex_Template/IEEE_journal_draft_custom_jx)
 
 
 ## Research More Efficiently:
