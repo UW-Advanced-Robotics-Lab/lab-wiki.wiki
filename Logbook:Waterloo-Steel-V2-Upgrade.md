@@ -1,5 +1,6 @@
 <toc>
 # Table of Contents
+
 [*Last generated: Fri 18 Nov 2022 19:45:08 EST*]
 
 - [**Spec Comparison**](#Spec-Comparison)
