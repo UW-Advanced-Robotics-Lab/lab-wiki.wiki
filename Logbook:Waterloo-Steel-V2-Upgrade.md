@@ -2,6 +2,7 @@
 # Table of Contents
 [*Last generated: Fri 18 Nov 2022 19:45:08 EST*]
 - [**Spec Comparison**](#Spec-Comparison)
+
 - [**ADLINK - MXE211**](#ADLINK-MXE211)
     - [Catkin_ws/src](#Catkin_wssrc)
   - [Barrett WAM](#Barrett-WAM)
