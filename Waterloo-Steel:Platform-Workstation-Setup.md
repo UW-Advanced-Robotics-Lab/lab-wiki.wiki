@@ -191,6 +191,7 @@ $ deb-get upgrade
   > :information_source:  https://github.com/ohmyzsh/ohmyzsh
   >
   > :information_source: Themes: https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
+ To apply changes, log out and log back in: https://askubuntu.com/questions/131823/how-to-make-zsh-the-default-shell
 
 ### 1.3.2 TMUX: virtual terminal within terminal
 
