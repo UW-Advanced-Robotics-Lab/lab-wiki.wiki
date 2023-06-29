@@ -228,7 +228,7 @@ $ deb-get upgrade
    ```bash
    $ ssh-keygen -t ed25519 -C "your_email@example.com"
    ```
-2. Save and add a passphrase (for security): https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04
+2. Save and add a passphrase (for security). Follow only Step 1. The rest are below. : https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04
 
 3. copy the public key 
 
