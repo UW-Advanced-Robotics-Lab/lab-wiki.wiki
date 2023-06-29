@@ -228,14 +228,15 @@ $ deb-get upgrade
    ```bash
    $ ssh-keygen -t ed25519 -C "your_email@example.com"
    ```
+2. Save and add a passphrase (for security): https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04
 
-2. copy the public key 
+3. copy the public key 
 
    ```bash
    $ cat ~/.ssh/id_ed25519.pub
    ```
 
-3. paste to github SSH keys under personal account profile
+4. paste to github SSH keys under personal account profile
 
 ### 1.3.4 VSCode Remote SSH:
 
