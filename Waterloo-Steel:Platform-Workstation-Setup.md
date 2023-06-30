@@ -191,7 +191,6 @@ $ deb-get upgrade
   > :information_source:  https://github.com/ohmyzsh/ohmyzsh
   >
   > :information_source: Themes: https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-- To apply changes, log out and log back in: https://askubuntu.com/questions/131823/how-to-make-zsh-the-default-shell
 
 ### 1.3.2 TMUX: virtual terminal within terminal
 
@@ -228,15 +227,14 @@ $ deb-get upgrade
    ```bash
    $ ssh-keygen -t ed25519 -C "your_email@example.com"
    ```
-2. Save and add a passphrase (for security). Follow only Step 1. The rest are below. : https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04
 
-3. copy the public key 
+2. copy the public key 
 
    ```bash
    $ cat ~/.ssh/id_ed25519.pub
    ```
 
-4. paste to github SSH keys under personal account profile
+3. paste to github SSH keys under personal account profile
 
 ### 1.3.4 VSCode Remote SSH:
 
