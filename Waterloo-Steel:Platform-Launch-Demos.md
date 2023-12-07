@@ -94,7 +94,7 @@ This node will pass the specified trajectory to the Base controller action serve
 To stop the experiment, shutdown the Base controller action server. This will stop the movement of the robot.
 Make sure to stop the Rosbag recorder action server as well to stop the recording, to prevent large sizes of rosbag files.
 
-> [Emergency Stop]
+> [!IMPORTANT] 
 > ⚠️ In case of an emergency, press and hold the R1 button on the Steam Deck controller. This will overrule all velocity commands and will stop the movement of the base. Then, shutdown the Base controller action server to stop it from publishing the velocity commands for following the trajectory. 
 
 
